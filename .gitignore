@@ -1,0 +1,27 @@
+# Дозволений список: у теці лежать відео, профілі й ключі, тому нове потрапляє сюди лише навмисно
+*
+!*/
+!/*.py
+!/studio.html
+!/words.txt
+!/studio.bat
+!/run.bat
+!/requirements.txt
+!/README.md
+!/ОПИС.md
+!/DESIGN.md
+!/ЛІЦЕНЗІЇ.txt
+!/LICENSE
+!/.gitignore
+!/.github/README.md
+!/assets/yunet.onnx
+!/assets/brand/avatar.png
+!/assets/brand/mark.png
+!/assets/brand/vzhyk.ico
+!/profiles/_example.yaml
+!/installer/Setup.cs
+!/installer/build.ps1
+!/installer/app.manifest
+!/installer/packages.txt
+!/installer/packages-nvidia.txt
+.venv/

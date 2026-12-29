@@ -1,0 +1,919 @@
+# Переклад вікна й повідомлень Вжика: українською|російською|англійською. {} - місце для назви чи числа. Порядок рядків довільний.
+
+# --- Вікно, studio.html
+Вжик|Вжик|Vzhyk
+Стримери|Стримеры|Streamers
+Категорії стримерів|Категории стримеров|Streamer categories
+Додати стримера|Добавить стримера|Add streamer
+Розділи|Разделы|Sections
+Розклад|Расписание|Schedule
+Знахідки|Находки|Finds
+Монтаж|Монтаж|Edit
+Готове|Готовое|Ready
+Акаунти|Аккаунты|Accounts
+Зупинити ефір|Остановить эфир|Stop watching the stream
+Зупинити роботу|Остановить работу|Stop the job
+Налаштування Вжика|Настройки Вжика|Vzhyk settings
+Меню|Меню|Menu
+Поступ роботи|Ход работы|Job progress
+Розклад публікацій|Расписание публикаций|Posting schedule
+Сьогодні|Сегодня|Today
+Раніші дні|Предыдущие дни|Earlier days
+Раніше|Раньше|Earlier
+Пізніші дні|Следующие дни|Later days
+Пізніше|Позже|Later
+Передача ролика|Передача ролика|Sending the video
+Що потребує уваги|Что требует внимания|Needs attention
+Період пошуку|Период поиска|Search period
+За добу|За сутки|Last 24 hours
+За тиждень|За неделю|Last week
+За місяць|За месяц|Last month
+За весь час|За всё время|All time
+Пошук кліпів|Поиск клипов|Search clips
+Пошук кліпів…|Поиск клипов…|Search clips…
+Ваша папка з готовими роликами|Ваша папка с готовыми роликами|Your folder with finished videos
+Папка|Папка|Folder
+Категорії знахідок|Категории находок|Find categories
+Де шукати|Где искать|Where to look
+Одразу зібрати ролики|Сразу собрать ролики|Make videos right away
+Для публікації потрібен дозвіл стримера|Для публикации нужно разрешение стримера|You need the streamer’s permission to post
+Взяти|Взять|Take
+Посилання на стрім|Ссылка на стрим|Stream link
+Посилання на стрім: Twitch, Kick або YouTube|Ссылка на стрим: Twitch, Kick или YouTube|Stream link: Twitch, Kick or YouTube
+Стрім не завантажується цілком: Вжик слухає звук, читає чат і бере лише самі моменти|Стрим не скачивается целиком: Вжик слушает звук, читает чат и берёт только сами моменты|The stream is not downloaded in full: Vzhyk listens to the audio, reads the chat and takes only the moments
+Без цього Вжик лише запропонує кліпи, а вирішуєте ви|Без этого Вжик только предложит клипы, а решаете вы|Without this Vzhyk only suggests clips and you decide
+Одразу зібрати|Сразу собрать|Make right away
+Скільки роликів|Сколько роликов|How many videos
+Скільки роликів зібрати|Сколько роликов собрать|How many videos to make
+Пише прямий ефір і ріже його, поки він іде. Канал береться з поля ліворуч (twitch.tv/нік або kick.com/нік), а якщо воно порожнє, то з вибраного стримера|Записывает прямой эфир и режет его, пока он идёт. Канал берётся из поля слева (twitch.tv/ник или kick.com/ник), а если оно пустое, то у выбранного стримера|Records a live stream and clips it while it runs. The channel comes from the field on the left (twitch.tv/name or kick.com/name), or from the selected streamer if the field is empty
+Дивитися ефір|Смотреть эфир|Watch live
+Готові популярні кліпи каналу цього стримера|Готовые популярные клипы с канала этого стримера|Popular ready-made clips from this streamer’s channel
+Топ кліпів|Топ клипов|Top clips
+Ще способи й мова|Другие способы и язык|More ways and language
+Кліпи|Клипы|Clips
+Фільтр|Фильтр|Filter
+Перегляд|Просмотр|Preview
+Клавіша X|Клавиша X|X key
+Відхилити|Отклонить|Reject
+Клавіша K|Клавиша K|K key
+Залишити|Оставить|Keep
+Перегляд ролика 9:16|Просмотр ролика 9:16|9:16 video preview
+Кадр, який зараз збирається|Кадр, который сейчас собирается|Frame being rendered now
+Збираю зараз|Собираю сейчас|Rendering now
+Пробіл|Пробел|Space
+Грати|Играть|Play
+Скасувати|Отменить|Undo
+Скасувати, Ctrl+Z|Отменить, Ctrl+Z|Undo, Ctrl+Z
+Ролик з'явиться у вкладці «Готове»|Ролик появится во вкладке «Готовое»|The video will appear in the Ready tab
+Збирає ролик з усіма правками і кладе файл у вашу папку|Собирает ролик со всеми правками и кладёт файл в вашу папку|Renders the video with all edits and puts the file in your folder
+Зберегти|Сохранить|Save
+Папка зі збереженими роликами|Папка с сохранёнными роликами|Folder with saved videos
+Папка зі збереженими роликами цього стримера|Папка с сохранёнными роликами этого стримера|Folder with this streamer’s saved videos
+Налаштування кліпу|Настройки клипа|Clip settings
+Налаштування|Настройки|Settings
+Субтитри|Субтитры|Captions
+Кліп|Клип|Clip
+Вставки|Вставки|Inserts
+Звук|Звук|Sound
+Реклама|Реклама|Ad
+Стиль|Стиль|Style
+Таймлайн|Таймлайн|Timeline
+Цікавість по всьому стріму|Интерес по всему стриму|Interest across the whole stream
+Реклама, стрілки ліворуч і праворуч|Реклама, стрелки влево и вправо|Ad, left and right arrows
+Перетягніть, щоб змінити час|Перетащите, чтобы изменить время|Drag to change the time
+Початок кліпу, стрілки ліворуч і праворуч|Начало клипа, стрелки влево и вправо|Clip start, left and right arrows
+Кінець кліпу, стрілки ліворуч і праворуч|Конец клипа, стрелки влево и вправо|Clip end, left and right arrows
+Готові ролики|Готовые ролики|Finished videos
+Публікую сам: план за датами|Публикую сам: план по датам|I post myself: plan by date
+Для соцмереж, які ви публікуєте вручну. Ролики для «Акаунтів» планує вкладка «Розклад».|Для соцсетей, где вы публикуете вручную. Ролики для «Аккаунтов» планирует вкладка «Расписание».|For networks where you post by hand. Videos for Accounts are planned in the Schedule tab.
+Роликів на день|Роликов в день|Videos per day
+Перший о|Первый в|First at
+Ролики без дати, з завтрашнього дня або після останнього запланованого, кожні 3 години|Ролики без даты, с завтрашнего дня или после последнего запланированного, каждые 3 часа|Videos without a date, from tomorrow or after the last planned one, every 3 hours
+Перегляд ролика|Просмотр ролика|Video preview
+Кладе файл у вашу папку|Кладёт файл в вашу папку|Puts the file in your folder
+Показати файл у папці|Показать файл в папке|Show the file in its folder
+Публікація|Публикация|Posting
+Соцмережі|Соцсети|Social networks
+Шаблони підписів|Шаблоны подписей|Caption templates
+Вибраний акаунт|Выбранный аккаунт|Selected account
+Статистика|Статистика|Statistics
+Журнал роботи|Журнал работы|Activity log
+Закрити Вжик повністю|Закрыть Вжик полностью|Quit Vzhyk completely
+Мова|Язык|Language
+Вигляд|Вид|Appearance
+Прибрати фото|Убрать фото|Remove the photo
+Ефір|Эфир|Live
+Кліп за словом «кліп»|Клип по слову «клип»|Clip on the word “clip”
+Поки Вжик дивиться ефір, скажіть «кліп», і останні 30 секунд стануть готовим роликом. Він з'явиться за кілька хвилин.|Пока Вжик смотрит эфир, скажите «клип», и последние 30 секунд станут готовым роликом. Он появится через несколько минут.|While Vzhyk watches a stream, say “clip” and the last 30 seconds become a finished video. It appears in a few minutes.
+Програма|Программа|App
+Куди зберігати ролики…|Куда сохранять ролики…|Where to save videos…
+Категорія стримера|Категория стримера|Streamer category
+Топ кліпів за період|Топ клипов за период|Top clips by period
+Файл до 3 хвилин стане кліпом цілком, довший буде нарізано|Файл до 3 минут станет клипом целиком, более длинный будет нарезан|A file up to 3 minutes becomes one clip, a longer one is cut into clips
+Свій MP4…|Свой MP4…|Your own MP4…
+Перші 5 хвилин стріму, до 2 роликів. Результат буде у вкладці «Готове»|Первые 5 минут стрима, до 2 роликов. Результат будет во вкладке «Готовое»|First 5 minutes of the stream, up to 2 videos. The result appears in the Ready tab
+Пробна нарізка за посиланням|Пробная нарезка по ссылке|Test cut from a link
+Нарізати всі нові відео з папки 01_input|Нарезать все новые видео из папки 01_input|Clip all new videos from the 01_input folder
+Відкрити папку для відео|Открыть папку для видео|Open the folder for videos
+Переносить в архів відео, де кожен кліп зібрано або відхилено|Переносит в архив видео, где каждый клип собран или отклонён|Archives videos where every clip is rendered or rejected
+Прибрати завершені в архів|Убрать завершённые в архив|Archive finished ones
+Мова субтитрів для нових відео|Язык субтитров для новых видео|Caption language for new videos
+Де шукати знахідки|Где искать находки|Where to look for finds
+Нік на Twitch або kick.com/нік|Ник на Twitch или kick.com/ник|Twitch name or kick.com/name
+Канал|Канал|Channel
+Додати|Добавить|Add
+Мова кліпів|Язык клипов|Clip language
+Усі мови|Все языки|All languages
+Шукати зараз|Искать сейчас|Search now
+Новий стример|Новый стример|New streamer
+Нік на Twitch або посилання на канал Twitch чи Kick|Ник на Twitch или ссылка на канал Twitch или Kick|Twitch name or a link to a Twitch or Kick channel
+twitch.tv/нік|twitch.tv/ник|twitch.tv/name
+Фото й категорію Вжик підбере сам.|Фото и категорию Вжик подберёт сам.|Vzhyk picks the photo and category itself.
+Не опубліковано|Не опубликовано|Not posted
+Заплановано|Запланировано|Planned
+Опубліковано|Опубликовано|Posted
+Стример:|Стример:|Streamer:
+Лише я|Только я|Only me
+За посиланням|По ссылке|Anyone with the link
+Усі|Все|All
+сьогодні|сегодня|today
+вчора|вчера|yesterday
+день|день|day
+дні|дня|days
+днів|дней|days
+тому|назад|ago
+Збережено|Сохранено|Saved
+Вжик закрито. Запустіть його ще раз.|Вжик закрыт. Запустите его ещё раз.|Vzhyk is closed. Start it again.
+Потрібен файл|Нужен файл|Expected file type:
+Файл порожній або більший за 20 ГБ|Файл пустой или больше 20 ГБ|The file is empty or larger than 20 GB
+Додаю «|Добавляю «|Adding «
+Розмови|Разговоры|Talk
+Ігри|Игры|Games
+Змінити фото|Сменить фото|Change the photo
+Поставити фото на фон|Поставить фото на фон|Set a background photo
+Прозорість панелей|Прозрачность панелей|Panel transparency
+Матовість скла|Матовость стекла|Glass blur
+Затемнення фото|Затемнение фото|Photo dimming
+Це фото прочитати не вдалося|Это фото прочитать не удалось|This photo could not be read
+В ефірі:|В эфире:|Live:
+наживо|в эфире|live
+новий кліп|новый клип|new clip
+нові кліпи|новых клипа|new clips
+нових кліпів|новых клипов|new clips
+стрім|стрим|stream
+кліпи розібрано|клипы разобраны|clips sorted
+без каналу|без канала|no channel
+ефір|эфир|stream
+, глядачів|, зрителей|, viewers
+Без категорії|Без категории|No category
+Тут поки нікого. Додайте стримера або змініть категорію комусь зі списку «Усі».|Здесь пока никого. Добавьте стримера или смените категорию кому-нибудь из списка «Все».|Nobody here yet. Add a streamer or change the category of someone in the All list.
+Додайте першого стримера: Вжик сам знайде його фото, гру й ефіри.|Добавьте первого стримера: Вжик сам найдёт его фото, игру и эфиры.|Add your first streamer: Vzhyk finds the photo, game and streams itself.
+Стиль не збережено. Перейти до іншого стримера?|Стиль не сохранён. Перейти к другому стримеру?|The style is not saved. Switch to another streamer?
+Своя категорія|Своя категория|Your own category
+Додати свою категорію|Добавить свою категорию|Add your own category
+Змінити категорію|Сменить категорию|Change category
+Вибрати категорію|Выбрать категорию|Choose a category
+Зберігаю…|Сохраняю…|Saving…
+Нові|Новые|New
+Відібрані|Отобранные|Kept
+Відхилені|Отклонённые|Rejected
+ефіру|эфира|of the stream
+Відхилено|Отклонено|Rejected
+Зібрано|Собрано|Rendered
+Відібрано|Отобрано|Kept
+Усі кліпи вже розібрано.|Все клипы уже разобраны.|All clips are sorted.
+У цьому фільтрі порожньо.|В этом фильтре пусто.|Nothing in this filter.
+Показати всі|Показать все|Show all
+Зібрати відібрані (|Собрать отобранные (|Render kept (
+Нарізати відео з папки (|Нарезать видео из папки (|Clip videos from the folder (
+Три кроки до ролика|Три шага до ролика|Three steps to a video
+1. Вставте посилання на стрім угорі|1. Вставьте ссылку на стрим вверху|1. Paste a stream link at the top
+2. Натисніть «Зробити ролики»|2. Нажмите «Сделать ролики»|2. Press Make videos
+3. Готове чекатиме у вкладці «Готове»|3. Готовое будет ждать во вкладке «Готовое»|3. The result waits in the Ready tab
+: кліпів ще немає|: клипов ещё нет|: no clips yet
+Почніть зі стримера|Начните со стримера|Start with a streamer
+Вставте посилання на стрім угорі, візьміть «Топ кліпів» або запустіть «Дивитися ефір», поки стример наживо.|Вставьте ссылку на стрим вверху, возьмите «Топ клипов» или запустите «Смотреть эфир», пока стример в эфире.|Paste a stream link at the top, take Top clips or start Watch live while the streamer is on air.
+Додайте його ліворуч. Вжик сам знайде фото, гру й ефіри.|Добавьте его слева. Вжик сам найдёт фото, игру и эфиры.|Add one on the left. Vzhyk finds the photo, game and streams itself.
+Зібрати ще раз|Собрать ещё раз|Render again
+Зібрати|Собрать|Render
+У цьому ролику є блок вебкамери, тому режим не діє. Вебкамеру вимикають на вкладці «Стиль».|В этом ролике есть блок вебкамеры, поэтому режим не действует. Вебкамеру выключают на вкладке «Стиль».|This video has a webcam block, so this mode has no effect. Turn the webcam off in the Style tab.
+Шукаю обличчя, це кілька секунд…|Ищу лица, это несколько секунд…|Looking for faces, a few seconds…
+Облич не знайдено, кадр лишиться як був.|Лиц не найдено, кадр останется как был.|No faces found, the frame stays as it was.
+Цей кліп уже вертикальний: кадр рухатиметься, лише якщо додати наближення.|Этот клип уже вертикальный: кадр будет двигаться, только если добавить приближение.|This clip is already vertical: the frame moves only if you add zoom.
+Кадр їде за обличчям, перегляд показує це відразу.|Кадр едет за лицом, просмотр показывает это сразу.|The frame follows the face, and the preview shows it right away.
+Якщо під час збірки знайдеться вебкамера, буде блок камери.|Если при сборке найдётся вебкамера, будет блок камеры.|If a webcam is found while rendering, there will be a camera block.
+Щy|Щy|Щy
+Пауза|Пауза|Pause
+, оцінка|, оценка|, score
+: перетягніть, правий край змінює довжину|: перетащите, правый край меняет длину|: drag, the right edge changes the length
+: перетягніть, щоб змінити час|: перетащите, чтобы изменить время|: drag to change the time
+, з|, с|, from
+до|до|to
+с|с|s
+Тиша|Тишина|Silence
+Вирізано|Вырезано|Cut out
+Виберіть кліп ліворуч.|Выберите клип слева.|Choose a clip on the left.
+Цей ролик збереться без субтитрів. Вимкнути їх для всіх кліпів можна на вкладці «Стиль».|Этот ролик соберётся без субтитров. Выключить их для всех клипов можно на вкладке «Стиль».|This video will have no captions. You can turn them off for all clips in the Style tab.
+У цьому кліпі мовлення не розпізнано. Спробуйте іншу мову.|В этом клипе речь не распознана. Попробуйте другой язык.|No speech was recognised in this clip. Try another language.
+Вигляд тексту|Вид текста|Text look
+Субтитр на|Субтитр на|Caption at
+Порожній рядок зникне з ролика|Пустая строка исчезнет из ролика|An empty line disappears from the video
+Перейти|Перейти|Go to
+Повернути розпізнаний текст|Вернуть распознанный текст|Restore the recognised text
+Оцінка|Оценка|Score
+Початок, с|Начало, с|Start, s
+Кінець, с|Конец, с|End, s
+Довжина ролика:|Длина ролика:|Video length:
+Скинути|Сбросить|Reset
+Щоб змонтувати цей момент у CapCut чи іншій програмі|Чтобы смонтировать этот момент в CapCut или другой программе|To edit this moment in CapCut or another app
+Показати чернетку в папці|Показать черновик в папке|Show the draft in its folder
+Клавіші: пробіл грає, K залишає, X відхиляє, стрілки вгору і вниз перемикають кліпи.|Клавиши: пробел играет, K оставляет, X отклоняет, стрелки вверх и вниз переключают клипы.|Keys: Space plays, K keeps, X rejects, up and down arrows switch clips.
+Визначати автоматично|Определять автоматически|Detect automatically
+Українська|Украинский|Ukrainian
+Українська з російської|Украинский с русского|Ukrainian from Russian
+Російська|Русский|Russian
+Англійська|Английский|English
+Розмір|Размер|Size
+Висота на екрані|Высота на экране|Height on screen
+Колір тексту|Цвет текста|Text colour
+Поточне слово|Текущее слово|Current word
+Обводка|Обводка|Outline
+Слів у рядку|Слов в строке|Words per line
+Шрифт|Шрифт|Font
+Великими літерами|Заглавными буквами|All caps
+Додати…|Добавить…|Add…
+Папка з музикою|Папка с музыкой|Music folder
+реклами|рекламы|the ad
+Ширина|Ширина|Width
+Ліворуч - праворуч|Влево - вправо|Left - right
+Гучність ролика під час|Громкость ролика во время|Video volume during
+Прибрати зелений фон|Убрать зелёный фон|Remove green background
+Гучність|Громкость|Volume
+Файл|Файл|File
+: з, с|: с, с|: from, s
+до, с|до, с|to, s
+кінець|конец|end
+Мова субтитрів|Язык субтитров|Caption language
+Виправлений вручну текст буде замінено, кліпів:|Исправленный вручную текст будет заменён, клипов:|Text you corrected by hand will be replaced, clips:
+. Повернути його можна кнопкою «Скасувати». Продовжити?|. Вернуть его можно кнопкой «Отменить». Продолжить?|. You can bring it back with Undo. Continue?
+Цей кліп|Этот клип|This clip
+І для нових відео теж|И для новых видео тоже|For new videos too
+Усі кліпи|Все клипы|All clips
+«Українська» сама перекладає російську мову. Якщо вийшов суржик, виберіть «Українська з російської» і перегляньте текст.|«Украинский» сам переводит русскую речь. Если вышел суржик, выберите «Украинский с русского» и просмотрите текст.|Ukrainian translates Russian speech itself. If the text comes out mixed, choose Ukrainian from Russian and check it.
+Спершу збережіть зміни на вкладці «Стиль»|Сначала сохраните изменения на вкладке «Стиль»|Save the changes in the Style tab first
+Так для всіх кліпів|Так для всех клипов|Apply to all clips
+Такий вигляд тепер у всіх кліпів і в нових відео.|Такой вид теперь у всех клипов и в новых видео.|All clips and new videos now look like this.
+Вести кадр за обличчям|Вести кадр за лицом|Follow the face
+Якщо людей кілька, тримати|Если людей несколько, держать|If there are several people, follow
+Найбільше обличчя|Самое большое лицо|The largest face
+Того, хто ліворуч|Того, кто слева|The one on the left
+Того, хто праворуч|Того, кто справа|The one on the right
+Плавність|Плавность|Smoothness
+Наближення|Приближение|Zoom
+Герой лівіше - правіше|Герой левее - правее|Subject left - right
+Замість середини екрана ролик показуватиме того, хто в кадрі. Для вуличних стрімів і розмов без вебкамери.|Вместо середины экрана ролик будет показывать того, кто в кадре. Для уличных стримов и разговоров без вебкамеры.|Instead of the centre of the screen the video shows the person in the frame. For outdoor streams and talks without a webcam.
+Кадр за героєм увімкнено для всіх кліпів і нових відео.|Кадр за героем включён для всех клипов и новых видео.|Follow the subject is on for all clips and new videos.
+Кадр за героєм вимкнено для всіх кліпів і нових відео.|Кадр за героем выключен для всех клипов и новых видео.|Follow the subject is off for all clips and new videos.
+Додано рекламних роликів:|Добавлено рекламных роликов:|Ads added:
+Прибрати з цього кліпу|Убрать из этого клипа|Remove from this clip
+Поставити в цей кліп|Поставить в этот клип|Put in this clip
+· в усіх роликах|· во всех роликах|· in all videos
+Додати MP4|Добавить MP4|Add MP4
+Назва файла - це підпис. Зайве приберіть у папці.|Название файла - это подпись. Лишнее уберите в папке.|The file name is the label. Remove what you do not need in the folder.
+Складіть сюди MP4 від брендів, по файлу на рекламу.|Сложите сюда MP4 от брендов, по файлу на рекламу.|Put brand MP4s here, one file per ad.
+Папка з рекламою|Папка с рекламой|Ads folder
+В усіх роликах:|Во всех роликах:|In all videos:
+Реклама лишиться тільки в кліпах, куди ви поставили її окремо|Реклама останется только в клипах, куда вы поставили её отдельно|The ad stays only in clips where you placed it yourself
+Не ставити|Не ставить|None
+Натисніть на рекламу, і вона стане в цей кліп: на кульмінації ролик зупиниться, покаже її по центру й піде далі.|Нажмите на рекламу, и она встанет в этот клип: на кульминации ролик остановится, покажет её по центру и пойдёт дальше.|Click an ad to put it in this clip: at the climax the video stops, shows it in the centre and continues.
+Файл «|Файл «|File «
+» не відкривається або його вже немає в папці. Додайте його знову чи виберіть іншу рекламу.|» не открывается или его уже нет в папке. Добавьте его снова или выберите другую рекламу.|» does not open or is no longer in the folder. Add it again or choose another ad.
+Читаю файл реклами…|Читаю файл рекламы…|Reading the ad file…
+Реклама не вміщується: скоротіть її нижче, візьміть довший кліп або виберіть «Зупинити ролик».|Реклама не помещается: сократите её ниже, возьмите клип подлиннее или выберите «Остановить ролик».|The ad does not fit: shorten it below, take a longer clip or choose Stop the video.
+Реклама з|Реклама с|Ad from
+, ролик під нею йде далі.|, ролик под ней идёт дальше.|, the video keeps playing under it.
+На|На|At
+ролик зупиниться,|ролик остановится,|the video stops,
+с покаже рекламу й піде далі.|с покажет рекламу и пойдёт дальше.|s of the ad play, then it continues.
+Вжик вибрав паузу перед найгучнішим моментом середини.|Вжик выбрал паузу перед самым громким моментом середины.|Vzhyk chose the pause before the loudest moment in the middle.
+Місце вибрали ви.|Место выбрали вы.|You chose the spot.
+Подивитися|Посмотреть|Watch
+У тій секунді, де зараз стоїть перегляд|В той секунде, где сейчас стоит просмотр|At the second where the preview is now
+Зупинити тут|Остановить здесь|Stop here
+Поставити тут|Поставить здесь|Place here
+Змінити місце: перетягніть фіолетову позначку на таймлайні, а саму рекламу - мишкою на екрані.|Изменить место: перетащите фиолетовую метку на таймлайне, а саму рекламу - мышкой на экране.|To move it, drag the purple mark on the timeline, or the ad itself on the screen.
+Знайти кульмінацію знову|Найти кульминацию снова|Find the climax again
+Вибрати місце автоматично|Выбрать место автоматически|Choose the spot automatically
+Як показати|Как показать|How to show it
+Зупинити ролик|Остановить ролик|Stop the video
+Поверх ролика, він іде далі|Поверх ролика, он идёт дальше|Over the video, which keeps playing
+Ця реклама тепер в усіх кліпах і в нових роликах.|Эта реклама теперь во всех клипах и в новых роликах.|This ad is now in all clips and new videos.
+Правила соцмереж|Правила соцсетей|Network rules
+Напис «Реклама» додається сам. З рекламою «Акаунти» публікують ролик лише в TikTok, а в Reels і Shorts - версію без неї.|Надпись «Реклама» добавляется сама. С рекламой «Аккаунты» публикуют ролик только в TikTok, а в Reels и Shorts - версию без неё.|The ad label is added automatically. Accounts post the version with the ad only to TikTok, and the one without it to Reels and Shorts.
+Казино й ставки TikTok в Україні рекламувати не дозволяє. Кейси зі скінами - та сама рулетка за гроші, тож акаунт ризикує так само.|Казино и ставки TikTok в Украине рекламировать не разрешает. Кейсы со скинами - та же рулетка за деньги, так что аккаунт рискует так же.|TikTok does not allow casino and betting ads in Ukraine. Skin cases are the same roulette for money, so the account risks just as much.
+Прибрати|Убрать|Remove
+, на весь екран|, на весь экран|, full screen
+Вікно не вміє показати цей формат, але в готовий ролик вставка потрапить.|Окно не умеет показать этот формат, но в готовый ролик вставка попадёт.|This window cannot play the format, but the insert will be in the finished video.
+Поверх ролика|Поверх ролика|Over the video
+На весь екран, ролик чекає|На весь экран, ролик ждёт|Full screen, the video waits
+Де|Где|Where
+На початку (інтро)|В начале (интро)|At the start (intro)
+У вибрану секунду|В выбранную секунду|At a chosen second
+Наприкінці (аутро)|В конце (аутро)|At the end (outro)
+Секунда|Секунда|Second
+вставки|вставки|insert
+Відео можна тягнути мишкою просто на екрані.|Видео можно тянуть мышкой прямо на экране.|You can drag the video right on the screen.
+Напис:|Надпись:|Text:
+Текст|Текст|Text
+З, с|С, с|From, s
+До, с|До, с|To, s
+Колір|Цвет|Colour
+Мої відео|Мои видео|My videos
+Вставити MP4…|Вставить MP4…|Insert MP4…
+Папка зі вставками|Папка со вставками|Inserts folder
+Уже додані відео|Уже добавленные видео|Videos already added
+Або з уже доданих|Или из уже добавленных|Or from those already added
+Мем поверх ролика, інтро, аутро чи перебивка. Файл можна просто перетягнути на екран.|Мем поверх ролика, интро, аутро или перебивка. Файл можно просто перетащить на экран.|A meme over the video, an intro, an outro or a cutaway. You can just drop a file on the screen.
+Вирізати зайве|Вырезать лишнее|Cut out the extra
+Вирізати тут|Вырезать здесь|Cut here
+Прибирає проміжки, де ніхто не говорить|Убирает промежутки, где никто не говорит|Removes gaps where nobody speaks
+Вирізати паузи (|Вырезать паузы (|Cut pauses (
+Повернути шматок|Вернуть кусок|Restore the piece
+Повернути|Вернуть|Restore
+Написи|Надписи|Texts
+Ваш текст|Ваш текст|Your text
+Додати напис тут|Добавить надпись здесь|Add text here
+Кадр за героєм|Кадр за героем|Follow the subject
+увімкнено|включено|on
+тест|тест|beta
+Швидкість і картинка|Скорость и картинка|Speed and picture
+Швидкість ролика|Скорость ролика|Video speed
+Звичайна|Обычная|Normal
+Яскравість|Яркость|Brightness
+Насиченість|Насыщенность|Saturation
+Віддзеркалити|Отразить|Mirror
+Плавний початок і кінець|Плавное начало и конец|Fade in and out
+Скинути все на цій вкладці|Сбросить всё на этой вкладке|Reset everything in this tab
+Гучність кліпу|Громкость клипа|Clip volume
+Понад 100% чути лише в готовому ролику.|Больше 100% слышно только в готовом ролике.|Above 100% is heard only in the finished video.
+Червоні блоки на таймлайні можна тягнути, правий край змінює довжину.|Красные блоки на таймлайне можно тянуть, правый край меняет длину.|You can drag the red blocks on the timeline, the right edge changes the length.
+Заглушити тут|Заглушить здесь|Mute here
+Заглушити мат (|Заглушить мат (|Mute swearing (
+Прибрати тишу|Убрать тишину|Remove the mute
+Музика|Музыка|Music
+Без музики|Без музыки|No music
+Гучність музики|Громкость музыки|Music volume
+Беріть музику з дозволом на комерційне використання, інакше ролик можуть заглушити.|Берите музыку с разрешением на коммерческое использование, иначе ролик могут заглушить.|Use music licensed for commercial use, otherwise the video may be muted.
+Скинути звук|Сбросить звук|Reset sound
+Ховати мат зірочками|Прятать мат звёздочками|Hide swearing with asterisks
+Ролики цього стримера збиратимуться без субтитрів.|Ролики этого стримера будут собираться без субтитров.|This streamer’s videos will have no captions.
+Вебкамера|Вебкамера|Webcam
+автоматично|автоматически|automatic
+рамка|рамка|frame
+немає|нет|none
+Де камера|Где камера|Where the camera is
+Шукати автоматично|Искать автоматически|Find automatically
+Вказати рамку|Указать рамку|Set a frame
+Камери немає|Камеры нет|No camera
+Перегляд покаже камеру після пошуку|Просмотр покажет камеру после поиска|The preview shows the camera after the search
+Знайти зараз|Найти сейчас|Find now
+Готово|Готово|Done
+Показати рамку|Показать рамку|Show the frame
+Ліворуч, %|Слева, %|Left, %
+Згори, %|Сверху, %|Top, %
+Ширина, %|Ширина, %|Width, %
+Висота, %|Высота, %|Height, %
+Гра на екрані|Игра на экране|Game on screen
+цілком|целиком|whole
+на весь блок|на весь блок|fills the block
+На весь блок, боки обрізано|На весь блок, бока обрезаны|Fills the block, sides cropped
+Кадр цілком на розмитому тлі|Кадр целиком на размытом фоне|Whole frame on a blurred background
+Плашка й заклик|Плашка и призыв|Badge and call to action
+twitch.tv/нік або kick.com/нік|twitch.tv/ник или kick.com/ник|twitch.tv/name or kick.com/name
+Якщо кліп узято з іншого каналу чи платформи, на плашці буде саме той канал|Если клип взят с другого канала или платформы, на плашке будет именно тот канал|If the clip comes from another channel or platform, the badge shows that channel
+Плашка платформи в ролику|Плашка платформы в ролике|Platform badge in the video
+Згори ліворуч|Сверху слева|Top left
+Згори праворуч|Сверху справа|Top right
+Без плашки, лише ім'я|Без плашки, только имя|No badge, just the name
+Логотип PNG замість плашки|Логотип PNG вместо плашки|PNG logo instead of the badge
+Водяний знак|Водяной знак|Watermark
+ваш нік у TikTok|ваш ник в TikTok|your TikTok name
+Заклик наприкінці,|Призыв в конце,|Call to action at the end,
+= ім'я|= имя|= name
+Ім'я в заклику|Имя в призыве|Name in the call to action
+Пошук моментів|Поиск моментов|Finding moments
+Чернеток до|Черновиков до|Drafts, up to
+Мін. оцінка|Мин. оценка|Min. score
+Діє для наступних збірок усіх кліпів стримера|Действует для следующих сборок всех клипов стримера|Applies to the next renders of all this streamer’s clips
+Стиль збережено. Він діє для наступних збірок.|Стиль сохранён. Он действует для следующих сборок.|Style saved. It applies to the next renders.
+Зберегти стиль|Сохранить стиль|Save style
+Проба|Проба|Test
+Опубліковано:|Опубликовано:|Posted:
+У розкладі|В расписании|Scheduled
+МБ|МБ|MB
+· реклама|· реклама|· ad
+Готових роликів ще немає|Готовых роликов ещё нет|No finished videos yet
+Відберіть кліпи в «Монтажі» і натисніть «Зібрати». Кожен ролик з'явиться тут.|Отберите клипы в «Монтаже» и нажмите «Собрать». Каждый ролик появится здесь.|Keep clips in Edit and press Render. Every video appears here.
+До монтажу|К монтажу|Go to Edit
+Зберегти всі (|Сохранить все (|Save all (
+назва кліпу,|название клипа,|clip title,
+канал стримера,|канал стримера,|streamer’s channel,
+ім'я в ролику,|имя в ролике,|name in the video,
+канал Twitch|канал Twitch|Twitch channel
+Виберіть готовий ролик, щоб підписати й опублікувати його.|Выберите готовый ролик, чтобы подписать и опубликовать его.|Choose a finished video to caption and post it.
+Час публікувати,|Пора публиковать,|Time to post,
+Розкласти за датами (|Разложить по датам (|Spread by date (
+Завантажити заплановані на YouTube (|Загрузить запланированные на YouTube (|Upload planned to YouTube (
+Запланованого немає. Поставте дату на картці соцмережі.|Запланированного нет. Поставьте дату на карточке соцсети.|Nothing planned. Set a date on a network card.
+Вшивати відеорекламу інших брендів YouTube забороняє: він може прибрати відео або вимкнути монетизацію.|Вшивать видеорекламу других брендов YouTube запрещает: он может убрать видео или выключить монетизацию.|YouTube does not allow burned-in video ads for other brands: it may remove the video or turn off monetisation.
+Підпис для|Подпись для|Caption for
+назва|название|title
+Стан|Статус|Status
+Дата публікації|Дата публикации|Posting date
+задовгий: скоротіть до|слишком длинный: сократите до|is too long: shorten it to
+символів|символов|characters
+Підпис скопійовано. Перетягніть файл із папки на сторінку, а потім позначте тут «Опубліковано».|Подпись скопирована. Перетащите файл из папки на страницу, а потом отметьте здесь «Опубликовано».|Caption copied. Drag the file from the folder onto the page, then mark it here as Posted.
+Скопіювати підпис і відкрити сайт|Скопировать подпись и открыть сайт|Copy the caption and open the site
+Кнопка копіює підпис, показує файл у папці й відкриває сайт: далі публікуєте ви.|Кнопка копирует подпись, показывает файл в папке и открывает сайт: дальше публикуете вы.|The button copies the caption, shows the file in its folder and opens the site: you do the posting.
+Щоб ролики виходили самі, під'єднайте акаунт у вкладці «Акаунти».|Чтобы ролики выходили сами, подключите аккаунт во вкладке «Аккаунты».|To post automatically, connect an account in the Accounts tab.
+Акаунт:|Аккаунт:|Account:
+Час:|Время:|Time:
+найближчий вільний за розкладом|ближайшее свободное по расписанию|the next free slot
+Підпис:|Подпись:|Caption:
+Надіслати цей ролик вам у Telegram?|Отправить этот ролик вам в Telegram?|Send this video to your Telegram?
+Опублікувати цей ролик?|Опубликовать этот ролик?|Post this video?
+Ролик прийде вам у Telegram|Ролик придёт вам в Telegram|The video will come to your Telegram
+Ролик вийде на акаунті|Ролик выйдет на аккаунте|The video will be posted on
+Акаунт|Аккаунт|Account
+На акаунт|На аккаунт|To account
+Заплановано роликів:|Запланировано роликов:|Videos planned:
+. Дати можна змінити на картках.|. Даты можно изменить на карточках.|. You can change the dates on the cards.
+Скоротіть назву для YouTube до 100 символів|Сократите название для YouTube до 100 символов|Shorten the YouTube title to 100 characters
+Канал:|Канал:|Channel:
+Роликів:|Роликов:|Videos:
+, з рекламою:|, с рекламой:|, with an ad:
+Позначка: не для дітей|Отметка: не для детей|Marked as not made for kids
+Завантажити всі? YouTube зробить їх публічними у вказаний час.|Загрузить все? YouTube сделает их публичными в указанное время.|Upload all? YouTube makes them public at the set time.
+Стримера змінено: решту роликів не завантажено|Стример изменён: остальные ролики не загружены|The streamer was changed: the rest were not uploaded
+Завантажено|Загружено|Uploaded
+з|из|of
+Завантажено на YouTube:|Загружено на YouTube:|Uploaded to YouTube:
+Сторінку входу відкрито у вашому браузері.|Страница входа открыта в вашем браузере.|The sign-in page is open in your browser.
+Увійти в Google|Войти в Google|Sign in to Google
+Файл ключа client_secret….json|Файл ключа client_secret….json|Key file client_secret….json
+Ключ додано. Тепер увійдіть у Google.|Ключ добавлен. Теперь войдите в Google.|Key added. Now sign in to Google.
+Завантажено:|Загружено:|Uploaded:
+вийде|выйдет|goes public
+бачать|видят|visible to
+Відкрити в YouTube Studio|Открыть в YouTube Studio|Open in YouTube Studio
+Під'єднати YouTube|Подключить YouTube|Connect YouTube
+Завантаження на YouTube|Загрузка на YouTube|Uploading to YouTube
+Завантажую:|Загружаю:|Uploading:
+Завантажується інший ролик|Загружается другой ролик|Another video is uploading
+Хто побачить відео на YouTube|Кто увидит видео на YouTube|Who can see the video on YouTube
+Відкликати доступ Вжика до каналу?|Отозвать доступ Вжика к каналу?|Revoke Vzhyk’s access to the channel?
+Від'єднати|Отключить|Disconnect
+Хто побачить (якщо дати немає)|Кто увидит (если даты нет)|Who can see it (if there is no date)
+Цей ролик уже завантажено. Завантажити ще раз?|Этот ролик уже загружен. Загрузить ещё раз?|This video is already uploaded. Upload it again?
+Назва:|Название:|Title:
+Стане публічним:|Станет публичным:|Goes public:
+Побачать:|Увидят:|Visible to:
+У ролику є реклама: YouTube про це дізнається.|В ролике есть реклама: YouTube об этом узнает.|The video has an ad: YouTube will be told.
+Завантажити?|Загрузить?|Upload?
+Завантажити на YouTube|Загрузить на YouTube|Upload to YouTube
+Чекає на вашу згоду|Ждёт вашего согласия|Waiting for your approval
+Буде передано|Будет передан|To be sent
+Передається|Передаётся|Sending
+Не вийшло|Не вышло|Failed
+Надіслано вам у Telegram|Отправлено вам в Telegram|Sent to your Telegram
+Прийде вам у Telegram|Придёт вам в Telegram|Will come to your Telegram
+вимкнено|выключено|off
+надсилає вам у Telegram|присылает вам в Telegram|sends to your Telegram
+публікує сам|публикует сам|posts by itself
+питає вас|спрашивает вас|asks you
+Чекають на вас:|Ждут вас:|Waiting for you:
+Автопілот вимкнено: увімкніть наповнення черги в «Акаунтах»|Автопилот выключен: включите наполнение очереди в «Аккаунтах»|Autopilot is off: turn on queue filling in Accounts
+Черга заповнена, нові кліпи поки не потрібні|Очередь заполнена, новые клипы пока не нужны|The queue is full, no new clips needed yet
+Наступний пошук кліпів о|Следующий поиск клипов в|Next clip search at
+Зараз шукатиме нові кліпи|Сейчас буду искать новые клипы|About to search for new clips
+Тут буде ваш розклад|Здесь будет ваше расписание|Your schedule will be here
+Під'єднайте TikTok, Instagram чи YouTube, і ролики ставатимуть кожен на своє місце: день, година, акаунт.|Подключите TikTok, Instagram или YouTube, и ролики будут вставать каждый на своё место: день, час, аккаунт.|Connect TikTok, Instagram or YouTube, and every video takes its place: day, hour, account.
+Під'єднати акаунти|Подключить аккаунты|Connect accounts
+перегляд|просмотр|view
+перегляди|просмотра|views
+переглядів|просмотров|views
+чекає вас|ждёт вас|needs you
+не вийшло|не вышло|failed
+Вільне місце: поставити свій ролик|Свободное место: поставить свой ролик|Free slot: put your own video
+Вільне місце,|Свободное место,|Free slot,
+Налаштування акаунта|Настройки аккаунта|Account settings
+Вчора|Вчера|Yesterday
+Завтра|Завтра|Tomorrow
+Закрити|Закрыть|Close
+Потребує вас|Нужны вы|Needs you
+Повторити всі (|Повторить все (|Retry all (
+Ролики повернуто в чергу. Вжик сам розкладе їх на вільні дні.|Ролики возвращены в очередь. Вжик сам разложит их по свободным дням.|The videos are back in the queue. Vzhyk will spread them over free days.
+Нічого. Ролики, які чекатимуть вашої згоди або не вийдуть, з'являться тут.|Ничего. Ролики, которые будут ждать вашего согласия или не выйдут, появятся здесь.|Nothing. Videos that wait for your approval or fail will appear here.
+В ефірі зараз|Сейчас в эфире|Live now
+У категорії «|В категории «|In «
+» зараз ніхто не стрімить.|» сейчас никто не стримит.|» nobody is live now.
+Зараз ніхто з ваших стримерів не стрімить.|Сейчас никто из ваших стримеров не стримит.|None of your streamers is live now.
+Відкрити:|Открыть:|Open:
+Публікувати|Опубликовать|Post
+Повторити|Повторить|Retry
+Глядачів:|Зрителей:|Viewers:
+Наживо|В эфире|Live
+Одночасно можна різати один ефір|Одновременно можно резать один эфир|Only one stream can be clipped at a time
+Вжик писатиме ефір і різатиме його, поки він іде|Вжик будет записывать эфир и резать его, пока он идёт|Vzhyk records the stream and clips it while it runs
+Дивлюся ефір:|Смотрю эфир:|Watching:
+. Кліпи з'являтимуться в «Монтажі».|. Клипы будут появляться в «Монтаже».|. Clips will appear in Edit.
+Ріже|Режет|Clipping
+Різати|Резать|Clip it
+Підпис|Подпись|Caption
+Час публікації|Время публикации|Posting time
+· з рекламою|· с рекламой|· with an ad
+· без реклами|· без рекламы|· no ad
+Акаунт вимкнено, тому сам Вжик цей ролик не чіпає. Кнопка «Публікувати» поставить його в розклад.|Аккаунт выключен, поэтому сам Вжик этот ролик не трогает. Кнопка «Опубликовать» поставит его в расписание.|The account is off, so Vzhyk leaves this video alone. The Post button schedules it.
+Змінити в YouTube Studio|Изменить в YouTube Studio|Change in YouTube Studio
+Зняти з розкладу|Снять с расписания|Unschedule
+Відкрити в|Открыть в|Open in
+Вільне місце на акаунті|Свободное место на аккаунте|Free slot on
+Воно заповниться, коли на головному акаунті схвалять ролик.|Оно заполнится, когда на главном аккаунте одобрят ролик.|It fills up when a video is approved on the main account.
+Вжик заповнить його сам.|Вжик заполнит его сам.|Vzhyk fills it itself.
+Або поставте свій готовий ролик: стримера вибирають ліворуч.|Или поставьте свой готовый ролик: стримера выбирают слева.|Or put your own finished video: choose the streamer on the left.
+У цього стримера немає готових роликів, яких тут ще не було.|У этого стримера нет готовых роликов, которых здесь ещё не было.|This streamer has no finished videos that were not here yet.
+Виберіть стримера ліворуч.|Выберите стримера слева.|Choose a streamer on the left.
+Налаштування акаунта не збережено. Перейти до іншого?|Настройки аккаунта не сохранены. Перейти к другому?|Account settings are not saved. Switch to another one?
+· у черзі|· в очереди|· in queue
+Публікує Buffer, безкоштовно 1 відео на добу.|Публикует Buffer, бесплатно 1 видео в сутки.|Posted by Buffer, 1 free video a day.
+Більше: напряму через Google|Больше: напрямую через Google|More: directly through Google
+Ключ Buffer|Ключ Buffer|Buffer key
+TikTok та Instagram|TikTok и Instagram|TikTok and Instagram
+Список акаунтів оновлено, статистика підтягнеться за хвилину.|Список аккаунтов обновлён, статистика подтянется через минуту.|The account list is updated, statistics arrive in a minute.
+Оновити з Buffer|Обновить из Buffer|Refresh from Buffer
+Новий акаунт під'єднайте в|Новый аккаунт подключите в|Connect a new account in
+Акаунтів у Buffer ще немає. Під'єднайте їх у|Аккаунтов в Buffer ещё нет. Подключите их в|No accounts in Buffer yet. Connect them in
+Забути ключ Buffer? Заплановані ролики Buffer усе одно опублікує.|Забыть ключ Buffer? Запланированные ролики Buffer всё равно опубликует.|Forget the Buffer key? Buffer will still post the planned videos.
+Забути ключ|Забыть ключ|Forget the key
+Публікує сервіс Buffer: йому соцмережі дозволяють відкриті пости. Безкоштовно до 3 акаунтів разом.|Публикует сервис Buffer: ему соцсети разрешают открытые посты. Бесплатно до 3 аккаунтов вместе.|Buffer does the posting: networks allow it to make public posts. Free for up to 3 accounts in total.
+Створіть акаунти в TikTok та Instagram. Instagram переведіть у професійний (Business або Creator)|Создайте аккаунты в TikTok и Instagram. Instagram переведите в профессиональный (Business или Creator)|Create TikTok and Instagram accounts. Switch Instagram to a professional one (Business or Creator)
+Зареєструйтеся в|Зарегистрируйтесь в|Sign up at
+і|и|and
+під'єднайте акаунти|подключите аккаунты|connect the accounts
+Створіть ключ|Создайте ключ|Create a key
+з усіма дозволами|со всеми разрешениями|with all permissions
+Вставте його сюди|Вставьте его сюда|Paste it here
+Buffer підключено|Buffer подключён|Buffer is connected
+Підключити|Подключить|Connect
+Паролі від соцмереж Вжику не потрібні. Ключ лежить лише на цьому ПК.|Пароли от соцсетей Вжику не нужны. Ключ лежит только на этом ПК.|Vzhyk does not need your network passwords. The key stays on this PC only.
+Відкликати доступ Вжика до каналу? Уже завантажені відео лишаться на YouTube.|Отозвать доступ Вжика к каналу? Уже загруженные видео останутся на YouTube.|Revoke Vzhyk’s access to the channel? Videos already uploaded stay on YouTube.
+Від'єднати YouTube|Отключить YouTube|Disconnect YouTube
+Вжик завантажує сам, без Buffer. Один раз потрібен безкоштовний ключ Google.|Вжик загружает сам, без Buffer. Один раз нужен бесплатный ключ Google.|Vzhyk uploads by itself, without Buffer. You need a free Google key once.
+Як отримати ключ|Как получить ключ|How to get a key
+Створіть проєкт|Создайте проект|Create a project
+під акаунтом Google, якому належить канал|под аккаунтом Google, которому принадлежит канал|under the Google account that owns the channel
+Увімкніть|Включите|Enable
+Зареєструйте застосунок|Зарегистрируйте приложение|Register the app
+, тип користувачів Personal|, тип пользователей Personal|, user type Personal
+Створіть клієнт|Создайте клиент|Create a client
+типу Desktop app і завантажте його JSON|типа Desktop app и скачайте его JSON|of type Desktop app and download its JSON
+Виберіть цей файл нижче і увійдіть у Google|Выберите этот файл ниже и войдите в Google|Choose that file below and sign in to Google
+Простіше, але гірше: під'єднайте канал у Buffer. Він займе одне з 3 місць, і безкоштовно виходитиме 1 відео на добу.|Проще, но хуже: подключите канал в Buffer. Он займёт одно из 3 мест, и бесплатно будет выходить 1 видео в сутки.|Simpler but worse: connect the channel in Buffer. It takes one of 3 places and posts 1 free video a day.
+Тут будуть ваші акаунти|Здесь будут ваши аккаунты|Your accounts will be here
+Під'єднайте їх ліворуч. Вжик сам шукатиме кліпи, ставитиме ролики в чергу, публікуватиме й рахуватиме перегляди.|Подключите их слева. Вжик сам будет искать клипы, ставить ролики в очередь, публиковать и считать просмотры.|Connect them on the left. Vzhyk will search for clips, queue videos, post them and count views.
+Акаунт має бути професійним (Business або Creator), інакше Buffer не публікуватиме сам.|Аккаунт должен быть профессиональным (Business или Creator), иначе Buffer не будет публиковать сам.|The account must be professional (Business or Creator), otherwise Buffer cannot post by itself.
+Перший рядок підпису стане назвою відео.|Первая строка подписи станет названием видео.|The first line of the caption becomes the video title.
+Безкоштовний Buffer пропускає 1 Short на добу.|Бесплатный Buffer пропускает 1 Short в сутки.|Free Buffer lets through 1 Short a day.
+Час відео|Время видео|Video time
+Уже на акаунті|Уже на аккаунте|Already on
+Сірих уже публікує інший акаунт цієї соцмережі.|Серых уже публикует другой аккаунт этой соцсети.|Another account of this network already posts the grey ones.
+Ролик, схвалений там, стане і в цю чергу: зі своїм часом і підписом.|Ролик, одобренный там, встанет и в эту очередь: со своим временем и подписью.|A video approved there also joins this queue, with its own time and caption.
+Наповнювати чергу|Наполнять очередь|Fill the queue
+Звідки брати ролики|Откуда брать ролики|Where videos come from
+Шукати кліпи самому|Искать клипы самому|Search for clips itself
+Повторювати за:|Повторять за:|Repeat after:
+Перед публікацією|Перед публикацией|Before posting
+Питати мене|Спрашивать меня|Ask me
+Публікувати одразу|Публиковать сразу|Post right away
+Надсилати мені в Telegram|Присылать мне в Telegram|Send to my Telegram
+Відео на день|Видео в день|Videos a day
+Коли|Когда|When
+Найкращий час|Лучшее время|Best time
+Свій час|Своё время|My own time
+П'ятий хештег - ім'я стримера, а тему Вжик ставить за його категорією: #dota2, #cs2 або #irl|Пятый хештег - имя стримера, а тему Вжик ставит по его категории: #dota2, #cs2 или #irl|The fifth hashtag is the streamer’s name, and Vzhyk sets the topic by category: #dota2, #cs2 or #irl
+Хештеги, до 4|Хештеги, до 4|Hashtags, up to 4
+#стрім #twitch|#стрим #twitch|#stream #twitch
+назва,|название,|title,
+канал,|канал,|channel,
+ім'я|имя|name
+Знайти кліпи зараз|Найти клипы сейчас|Find clips now
+) публікуватиме сам, без запитань.|) будет публиковать сам, без вопросов.|) will post by itself, without asking.
+Ролики: усе, що схвалено на|Ролики: всё, что одобрено на|Videos: everything approved on
+Стримери:|Стримеры:|Streamers:
+У вас є дозвіл стримерів на публікацію?|У вас есть разрешение стримеров на публикацию?|Do you have the streamers’ permission to post?
+Налаштування акаунта збережено|Настройки аккаунта сохранены|Account settings saved
+Роликів|Роликов|Videos
+Зазвичай переглядів|Обычно просмотров|Typical views
+: усього|: всего|: total
+Тут буде статистика|Здесь будет статистика|Statistics will be here
+Після перших публікацій. Цифри оновлюються приблизно раз на добу.|После первых публикаций. Цифры обновляются примерно раз в сутки.|After the first posts. Numbers update about once a day.
+зазвичай на ролик|обычно на ролик|typical per video
+лайків|лайков|likes
+коментарів|комментариев|comments
+поширень|репостов|shares
+ролика дивляться|ролика смотрят|of the video is watched
+Цифри станом на|Цифры на|Numbers as of
+, оновлюються приблизно раз на добу.|, обновляются примерно раз в сутки.|, updated about once a day.
+Вибрано|Выбрано|Selected
+кліп|клип|clip
+кліпи|клипа|clips
+кліпів|клипов|clips
+Оновлено|Обновлено|Updated
+Ще не шукали|Ещё не искали|Not searched yet
+Прибрати зі списку|Убрать из списка|Remove from the list
+Дивитися на Kick|Смотреть на Kick|Watch on Kick
+Дивитися на Twitch|Смотреть на Twitch|Watch on Twitch
+Без назви|Без названия|Untitled
+Знахідок ще немає|Находок ещё нет|No finds yet
+Вжик перегляне популярні кліпи каналів зі списку «Де шукати».|Вжик просмотрит популярные клипы каналов из списка «Где искать».|Vzhyk will go through popular clips from the channels in Where to look.
+Тут порожньо|Здесь пусто|Nothing here
+За цими словами кліпів немає.|По этим словам клипов нет.|No clips match these words.
+Серед знахідок немає кліпів категорії «|Среди находок нет клипов категории «|There are no finds in «
+». Додайте такі канали в «Де шукати» або виберіть «Усі».|». Добавьте такие каналы в «Где искать» или выберите «Все».|». Add such channels in Where to look or choose All.
+Для цієї мови знахідок немає.|Для этого языка находок нет.|No finds in this language.
+Канал додано. Натисніть «Шукати зараз».|Канал добавлен. Нажмите «Искать сейчас».|Channel added. Press Search now.
+Спершу додайте стримера|Сначала добавьте стримера|Add a streamer first
+Збережено:|Сохранено:|Saved:
+Збережено роликів:|Сохранено роликов:|Videos saved:
+. Папка:|. Папка:|. Folder:
+Спершу виберіть кліп ліворуч|Сначала выберите клип слева|Choose a clip on the left first
+Вжик оновлено. Закрийте це вікно й запустіть Вжик ще раз.|Вжик обновлён. Закройте это окно и запустите Вжик ещё раз.|Vzhyk was updated. Close this window and start Vzhyk again.
+Запускаю…|Запускаю…|Starting…
+Зупинено|Остановлено|Stopped
+дивлюся ефір|смотрю эфир|watching the stream
+Перегляд ефіру зупинено. Чернетки лишилися.|Просмотр эфира остановлен. Черновики остались.|Stopped watching. The drafts are kept.
+Ефір закінчився|Эфир закончился|The stream has ended
+Камеру знайдено. Поправте рамку і збережіть стиль.|Камера найдена. Поправьте рамку и сохраните стиль.|Camera found. Adjust the frame and save the style.
+Обличчя не знайдено. Вкажіть рамку вручну або виберіть «Камери немає».|Лицо не найдено. Укажите рамку вручную или выберите «Камеры нет».|No face found. Set the frame by hand or choose No camera.
+Ролик завантажено на YouTube|Ролик загружен на YouTube|The video is uploaded to YouTube
+Кліпи розкладено за стримерами:|Клипы разложены по стримерам:|Clips sorted by streamer:
+. Вони ліворуч.|. Они слева.|. They are on the left.
+Зібрано. Ролики чекають у вкладці «Готове».|Собрано. Ролики ждут во вкладке «Готовое».|Rendered. The videos wait in the Ready tab.
+Поки порожньо|Пока пусто|Nothing yet
+Показати всі інструменти|Показать все инструменты|Show all tools
+Простий режим|Простой режим|Simple mode
+Зробити ролики|Сделать ролики|Make videos
+Нарізати стрім|Нарезать стрим|Clip the stream
+Закрити Вжик повністю? Уже заплановані ролики вийдуть і без нього, а нові він шукатиме, коли ви його знову відкриєте.|Закрыть Вжик полностью? Уже запланированные ролики выйдут и без него, а новые он будет искать, когда вы его снова откроете.|Quit Vzhyk completely? Videos already scheduled will still go out, and it will search for new ones when you open it again.
+
+# --- Повідомлення програми
+Куди зберігати готові ролики|Куда сохранять готовые ролики|Where to save finished videos
+Чекаю, доки ви закриєте Dota 2|Жду, пока вы закроете Dota 2|Waiting for you to close Dota 2
+Чекаю, доки закінчиться ефір або запис|Жду, пока закончится эфир или запись|Waiting for your stream or recording to end
+Такого профілю немає|Такого профиля нет|There is no such profile
+Зачекайте: ролик ще завантажується на YouTube|Подождите: ролик ещё загружается на YouTube|Please wait: a video is still uploading to YouTube
+Логотип не знайдено: {}|Логотип не найден: {}|Logo not found: {}
+Рекламу не знайдено: {}|Реклама не найдена: {}|Ad not found: {}
+Потрібен файл {}|Нужен файл {}|Expected file type: {}
+Не більше 60 каналів|Не больше 60 каналов|No more than 60 channels
+Вжик зараз збирає або публікує ролик. Дочекайтеся кінця або зупиніть роботу.|Вжик сейчас собирает или публикует ролик. Дождитесь конца или остановите работу.|Vzhyk is rendering or posting a video now. Wait for it to finish or stop the job.
+Канал «{}» підключено. Закрийте цю вкладку й поверніться у Вжик.|Канал «{}» подключён. Закройте эту вкладку и вернитесь в Вжик.|Channel «{}» is connected. Close this tab and go back to Vzhyk.
+Помилка в {}: {}|Ошибка в {}: {}|Error in {}: {}
+Після обрізки має лишитися хоча б секунда|После обрезки должна остаться хотя бы секунда|At least one second must remain after trimming
+Вставте посилання на канал Twitch чи Kick або впишіть канал на вкладці «Стиль»|Вставьте ссылку на канал Twitch или Kick либо впишите канал на вкладке «Стиль»|Paste a link to a Twitch or Kick channel or enter the channel in the Style tab
+Не вдалося відкрити {}: {}|Не удалось открыть {}: {}|Could not open {}: {}
+Зачекайте: попередній ролик ще завантажується|Подождите: предыдущий ролик ещё загружается|Please wait: the previous video is still uploading
+Зачекайте, доки завершиться збірка роликів|Подождите, пока завершится сборка роликов|Please wait until rendering is finished
+Цей ролик уже завантажено на YouTube|Этот ролик уже загружен на YouTube|This video is already on YouTube
+Цей ролик уже в черзі на вкладці «Акаунти»|Этот ролик уже в очереди на вкладке «Аккаунты»|This video is already queued in the Accounts tab
+Збій завантаження: {}. Перевірте в YouTube Studio, чи не з'явилося відео.|Сбой загрузки: {}. Проверьте в YouTube Studio, не появилось ли видео.|Upload failed: {}. Check YouTube Studio in case the video did appear.
+Передаю ролик: {}|Передаю ролик: {}|Sending a video: {}
+Збій: {}|Сбой: {}|Failure: {}
+Неправильний час реклами|Неправильное время рекламы|Wrong ad time
+Посилання має починатися з https://|Ссылка должна начинаться с https://|The link must start with https://
+Вставте посилання на стрім|Вставьте ссылку на стрим|Paste a stream link
+Завеликий запит|Слишком большой запрос|The request is too large
+Заборонено|Запрещено|Not allowed
+Уже дивлюся ефір. Спершу зупиніть його.|Уже смотрю эфир. Сначала остановите его.|Already watching a stream. Stop it first.
+Зачекайте: ще виконується попередня робота|Подождите: ещё выполняется предыдущая работа|Please wait: the previous job is still running
+«{}» не схожий на відео або пошкоджений|«{}» не похож на видео или повреждён|«{}» is not a video or is damaged
+Збій автопілота: {}. Подробиці у studio.log|Сбой автопилота: {}. Подробности в studio.log|Autopilot failure: {}. Details in studio.log
+Файл не знайдено|Файл не найден|File not found
+Неправильний запит: {}|Неправильный запрос: {}|Bad request: {}
+Збій студії: {}. Подробиці у studio.log|Сбой программы: {}. Подробности в studio.log|App failure: {}. Details in studio.log
+Невідома мова субтитрів|Неизвестный язык субтитров|Unknown caption language
+Невідомий період|Неизвестный период|Unknown period
+Невідома дія|Неизвестное действие|Unknown action
+Позначте хоча б один кліп|Отметьте хотя бы один клип|Select at least one clip
+Buffer відмовив: {}|Buffer отказал: {}|Buffer refused: {}
+Buffer довго обробляє ролик|Buffer долго обрабатывает ролик|Buffer is taking long to process the video
+Buffer просить зачекати {} хв: вичерпано ліміт запитів|Buffer просит подождать {} мин: исчерпан лимит запросов|Buffer asks to wait {} min: the request limit is used up
+Ключ Buffer не діє. Створіть новий і підключіть ще раз.|Ключ Buffer не действует. Создайте новый и подключите ещё раз.|The Buffer key does not work. Create a new one and connect again.
+Ключу Buffer бракує дозволів. Створіть новий з усіма галочками.|Ключу Buffer не хватает разрешений. Создайте новый со всеми галочками.|The Buffer key lacks permissions. Create a new one with every box ticked.
+Buffer зараз не відповідає ({})|Buffer сейчас не отвечает ({})|Buffer is not responding now ({})
+Спершу підключіть Buffer|Сначала подключите Buffer|Connect Buffer first
+Це не схоже на ключ Buffer. Скопіюйте його ще раз цілком.|Это не похоже на ключ Buffer. Скопируйте его ещё раз целиком.|This does not look like a Buffer key. Copy the whole key again.
+Buffer повернув незвичну адресу для завантаження|Buffer вернул необычный адрес для загрузки|Buffer returned an unusual upload address
+код {}|код {}|code {}
+Немає зв'язку з Buffer: {}|Нет связи с Buffer: {}|No connection to Buffer: {}
+У Buffer немає вільного місця. Передам наступний ролик, коли вийде один із запланованих.|В Buffer нет свободного места. Передам следующий ролик, когда выйдет один из запланированных.|Buffer has no free slot. The next video goes when a planned one is out.
+Ролик перезібрали під час завантаження|Ролик пересобрали во время загрузки|The video was re-rendered during the upload
+Buffer не зміг обробити цей ролик|Buffer не смог обработать этот ролик|Buffer could not process this video
+Зв'язок із Buffer обривається|Связь с Buffer обрывается|The connection to Buffer keeps dropping
+Зв'язок із Buffer обірвався наприкінці завантаження|Связь с Buffer оборвалась в конце загрузки|The connection to Buffer dropped at the end of the upload
+Нік стримера: лише літери, цифри, _ та -|Ник стримера: только буквы, цифры, _ и -|Streamer name: only letters, digits, _ and -
+рамка вебкамери виходить за межі кадру (x+w і y+h мають бути ≤ 100)|рамка вебкамеры выходит за границы кадра (x+w и y+h должны быть ≤ 100)|the webcam frame goes outside the picture (x+w and y+h must be ≤ 100)
+кома в назві шрифту ламає формат ASS|запятая в названии шрифта ломает формат ASS|a comma in the font name breaks the ASS format
+від реклами має лишитися хоча б пів секунди|от рекламы должно остаться хотя бы полсекунды|at least half a second of the ad must remain
+ділянка тиші має закінчуватися пізніше, ніж починається|участок тишины должен заканчиваться позже, чем начинается|a muted part must end after it starts
+від вставки має лишитися хоча б пів секунди|от вставки должно остаться хотя бы полсекунды|at least half a second of the insert must remain
+неправильний час вставки|неправильное время вставки|wrong insert time
+напис має закінчуватися пізніше, ніж починається|надпись должна заканчиваться позже, чем начинается|a text must end after it starts
+вирізаний шматок має закінчуватися пізніше, ніж починається|вырезанный кусок должен заканчиваться позже, чем начинается|a cut must end after it starts
+канал записується як twitch.tv/нік або kick.com/нік|канал записывается как twitch.tv/ник или kick.com/ник|write the channel as twitch.tv/name or kick.com/name
+Не вдалося зберегти в {}: {}|Не удалось сохранить в {}: {}|Could not save to {}: {}
+Чат не завантажено ({}). Шукаю моменти лише за звуком і мовою.|Чат не загружен ({}). Ищу моменты только по звуку и речи.|The chat was not loaded ({}). Looking for moments by sound and speech only.
+Twitch не віддає чат цього запису|Twitch не отдаёт чат этой записи|Twitch does not give the chat of this recording
+Сервер відео відповів {}|Сервер видео ответил {}|The video server answered {}
+Посилання має вести на одне відео, а не на канал чи плейлист|Ссылка должна вести на одно видео, а не на канал или плейлист|The link must lead to one video, not a channel or playlist
+Канал kick.com/{} не знайдено|Канал kick.com/{} не найден|Channel kick.com/{} not found
+у цього відео немає запису чату|у этого видео нет записи чата|this video has no chat recording
+чат порожній|чат пустой|the chat is empty
+Kick не віддає чат|Kick не отдаёт чат|Kick does not give the chat
+Немає зв'язку з сервером відео: {}|Нет связи с сервером видео: {}|No connection to the video server: {}
+Це прямий ефір|Это прямой эфир|This is a live stream
+незвичний формат запису|необычный формат записи|unusual recording format
+запис порожній|запись пустая|the recording is empty
+сервер не віддає запис на {}-й хвилині|сервер не отдаёт запись на {}-й минуте|the server does not give the recording at minute {}
+Не вдалося прочитати звук: {}|Не удалось прочитать звук: {}|Could not read the audio: {}
+сайт не ділить запис на шматки|сайт не делит запись на части|the site does not split the recording into parts
+Узяти лише потрібне не вийшло ({}), тому завантажую відео цілком. Це довше.|Взять только нужное не вышло ({}), поэтому скачиваю видео целиком. Это дольше.|Could not take only the needed parts ({}), so the whole video is being downloaded. This takes longer.
+Чат: {} повідомлень|Чат: {} сообщений|Chat: {} messages
+Не вдалося отримати кліпи {}: {}|Не удалось получить клипы {}: {}|Could not get the clips of {}: {}
+Kick не віддає цей кліп|Kick не отдаёт этот клип|Kick does not give this clip
+запис недоступний|запись недоступна|the recording is not available
+Посилання має вести на одне відео, а не на плейлист|Ссылка должна вести на одно видео, а не на плейлист|The link must lead to one video, not a playlist
+Канал зараз не в ефірі|Канал сейчас не в эфире|The channel is not live now
+без реклами|без рекламы|no ad
+до 12:00|до 12:00|before 12:00
+до 30 с|до 30 с|up to 30 s
+Стример|Стример|Streamer
+Довжина|Длина|Length
+Такого акаунта немає|Такого аккаунта нет|There is no such account
+Цього ролика вже немає в черзі|Этого ролика уже нет в очереди|This video is no longer in the queue
+Позначте хоча б одного стримера|Отметьте хотя бы одного стримера|Select at least one streamer
+Підпис для {}: від 1 до {} символів|Подпись для {}: от 1 до {} символов|Caption for {}: 1 to {} characters
+Можна до {} хештегів|Можно до {} хештегов|Up to {} hashtags are allowed
+Зняти можна лише те, що чекає в розкладі|Снять можно только то, что ждёт в расписании|Only videos waiting in the schedule can be removed
+Це відео вже на YouTube. Зніміть його з розкладу або видаліть у YouTube Studio.|Это видео уже на YouTube. Снимите его с расписания или удалите в YouTube Studio.|This video is already on YouTube. Unschedule or delete it in YouTube Studio.
+Кліп-бота, через якого ролики йдуть у Telegram, на цьому ПК не знайдено|Клип-бот, через который ролики идут в Telegram, на этом ПК не найден|The bot that sends videos to Telegram was not found on this PC
+30–60 с|30–60 с|30–60 s
+понад 60 с|больше 60 с|over 60 s
+Для висновків замало даних: роликів зі статистикою {}, потрібно щонайменше {}.|Для выводов мало данных: роликов со статистикой {}, нужно не меньше {}.|Not enough data for conclusions: {} videos have statistics, at least {} are needed.
+Ролики дивляться в середньому на {}%. Обрізайте початок, щоб найцікавіше було в перші 2 секунди.|Ролики смотрят в среднем на {}%. Обрезайте начало, чтобы самое интересное было в первые 2 секунды.|On average {}% of a video is watched. Trim the start so the best part comes in the first 2 seconds.
+Помітної різниці між стримерами, часом і довжиною поки немає.|Заметной разницы между стримерами, временем и длиной пока нет.|No clear difference between streamers, time and length yet.
+На той день у Buffer вже немає місця. «Повторити» поставить ролик на вільний день.|На тот день в Buffer уже нет места. «Повторить» поставит ролик на свободный день.|Buffer has no room on that day. Retry moves the video to a free day.
+вкажіть різний час для кожного відео на день|укажите разное время для каждого видео в день|set a different time for each video of the day
+Можна до {} хештегів, і один із них - ім'я стримера|Можно до {} хештегов, и один из них - имя стримера|Up to {} hashtags, one of them is the streamer’s name
+Цього акаунта більше немає у вашому Buffer.|Этого аккаунта больше нет в вашем Buffer.|This account is no longer in your Buffer.
+Стримера {} немає у Вжику|Стримера {} нет в Вжике|Streamer {} is not in Vzhyk
+Цей ролик уже в черзі акаунта {}. Повтори {} не просуває.|Этот ролик уже в очереди аккаунта {}. Повторы {} не продвигает.|This video is already queued for {}. {} does not promote repeats.
+{} приймає ролики від {} до {} с|{} принимает ролики от {} до {} с|{} accepts videos from {} to {} s
+Цей ролик уже передано|Этот ролик уже передан|This video has already been sent
+Ролик не надіслано: {}|Ролик не отправлен: {}|The video was not sent: {}
+Ролик більший за {} МБ, {} такого не прийме. Обріжте його й зберіть ще раз.|Ролик больше {} МБ, {} такой не примет. Обрежьте его и соберите ещё раз.|The video is larger than {} MB, {} will not take it. Trim it and render again.
+після 21:00|после 21:00|after 21:00
+{}: найкраще заходить «{}», зазвичай {} переглядів проти {} у «{}».|{}: лучше всего заходит «{}», обычно {} просмотров против {} у «{}».|{}: «{}» does best, typically {} views against {} for «{}».
+Повторювати можна лише за акаунтом іншої соцмережі, який сам ні за ким не повторює|Повторять можно только за аккаунтом другой соцсети, который сам ни за кем не повторяет|You can repeat only after an account of another network that does not repeat after anyone
+За цим акаунтом уже повторює інший, тож сам він повторювати не може|За этим аккаунтом уже повторяет другой, поэтому сам он повторять не может|Another account already repeats after this one, so it cannot repeat itself
+Файл ролика видалено або перенесено|Файл ролика удалён или перенесён|The video file was deleted or moved
+У ролику є реклама, а версії без неї для {} немає. Зберіть ролик у редакторі ще раз і натисніть «Повторити».|В ролике есть реклама, а версии без неё для {} нет. Соберите ролик в редакторе ещё раз и нажмите «Повторить».|The video has an ad and there is no version without it for {}. Render it again in the editor and press Retry.
+{} не прийняв ролик: {}|{} не принял ролик: {}|{} did not accept the video: {}
+Вхід у Google більше не діє. Увійдіть ще раз.|Вход в Google больше не действует. Войдите ещё раз.|The Google sign-in no longer works. Sign in again.
+{} від'єднав цей акаунт. Оновіть підключення в Buffer.|{} отключил этот аккаунт. Обновите подключение в Buffer.|{} disconnected this account. Reconnect it in Buffer.
+{} уже на акаунті {}. Однакове на кількох акаунтах {} вважає спамом.|{} уже на аккаунте {}. Одинаковое на нескольких аккаунтах {} считает спамом.|{} is already on account {}. {} treats the same content on several accounts as spam.
+Buffer заблокував цей акаунт: забагато акаунтів для вашого тарифу.|Buffer заблокировал этот аккаунт: слишком много аккаунтов для вашего тарифа.|Buffer locked this account: too many accounts for your plan.
+Чергу цього акаунта зупинено в Buffer.|Очередь этого аккаунта остановлена в Buffer.|This account’s queue is paused in Buffer.
+причину не вказано|причина не указана|no reason given
+Завантаження обірвалося. Перевірте в YouTube Studio, чи не з'явилося відео, і тоді повторіть.|Загрузка оборвалась. Проверьте в YouTube Studio, не появилось ли видео, и тогда повторите.|The upload was cut off. Check YouTube Studio in case the video did appear, then retry.
+Зв'язок обірвався, у Buffer цього ролика немає. Можна повторити.|Связь оборвалась, в Buffer этого ролика нет. Можно повторить.|The connection dropped and Buffer does not have this video. You can retry.
+Цього відео більше немає на YouTube.|Этого видео больше нет на YouTube.|This video is no longer on YouTube.
+Цей ролик прибрали з розкладу в Buffer.|Этот ролик убрали из расписания в Buffer.|This video was removed from the Buffer schedule.
+гучність|громкость|loudness
+мовлення|речь|speech
+чат|чат|chat
+слово «кліп»|слово «клип»|the word “clip”
+слова: {}|слова: {}|words: {}
+Розпізнавання мовлення|Распознавание речи|Recognising speech
+Слухаю, чи сказали «кліп»|Слушаю, сказали ли «клип»|Listening for the word “clip”
+звук не читається, файл пошкоджений або недозавантажений|звук не читается, файл повреждён или недокачан|the audio cannot be read, the file is damaged or incomplete
+Готую розпізнавання мовлення|Готовлю распознавание речи|Preparing speech recognition
+Нарізка чернеток|Нарезка черновиков|Cutting drafts
+жодного моменту не вдалося вирізати|ни одного момента не удалось вырезать|not a single moment could be cut
+Читаю чат|Читаю чат|Reading the chat
+Аналіз звуку|Анализ звука|Analysing the audio
+Цей ефір іде окремими потоками звуку й відео, так записувати ще не вмію|Этот эфир идёт отдельными потоками звука и видео, так записывать ещё не умею|This stream has separate audio and video, which cannot be recorded yet
+Комп'ютер не встигає за ефіром: частину моментів пропущено|Компьютер не успевает за эфиром: часть моментов пропущена|The computer cannot keep up with the stream: some moments were skipped
+запис ефіру перервався: {}|запись эфира прервалась: {}|the live recording was interrupted: {}
+незвичний формат ефіру|необычный формат эфира|unusual live format
+{} ({}x{}, {} хв)|{} ({}x{}, {} мин)|{} ({}x{}, {} min)
+Ефір закінчився, чернеток: {}|Эфир закончился, черновиков: {}|The stream has ended, drafts: {}
+Відео додано: {}|Видео добавлено: {}|Video added: {}
+Знайдено кліпів: {}|Найдено клипов: {}|Clips found: {}
+Кліпи розкладено за стримерами: {}|Клипы разложены по стримерам: {}|Clips sorted by streamer: {}
+Такого кліпу немає|Такого клипа нет|There is no such clip
+Субтитри готові, кліпів: {}|Субтитры готовы, клипов: {}|Captions are ready, clips: {}
+Кодек: {}|Кодек: {}|Codec: {}
+{} → архів|{} → архив|{} → archive
+немає звуку|нет звука|no audio
+Підготовка|Подготовка|Preparing
+{}: дивлюся, перші моменти будуть за {} хв|{}: смотрю, первые моменты будут через {} мин|{}: watching, first moments in {} min
+Додаю відео і розпізнаю мову|Добавляю видео и распознаю речь|Adding the video and recognising speech
+Свій файл|Свой файл|Own file
+Список каналів порожній. Додайте хоча б один.|Список каналов пуст. Добавьте хотя бы один.|The channel list is empty. Add at least one.
+Шукаю кліпи на Twitch і Kick|Ищу клипы на Twitch и Kick|Searching for clips on Twitch and Kick
+Ці кліпи вже взято або пошук оновився. Виберіть ще раз.|Эти клипы уже взяты или поиск обновился. Выберите ещё раз.|These clips are already taken or the search was refreshed. Choose again.
+{}: черга вже повна|{}: очередь уже полная|{}: the queue is already full
+{}: додано в чергу {}|{}: добавлено в очередь {}|{}: added to the queue {}
+{}: нових вдалих кліпів за тиждень немає|{}: новых удачных клипов за неделю нет|{}: no new good clips this week
+Яскравих моментів не знайдено. Зменшіть clips.min_score у профілі й запустіть з --force.|Ярких моментов не найдено. Уменьшите «Мин. оценка» на вкладке «Стиль» и нарежьте ещё раз.|No bright moments found. Lower Min. score in the Style tab and clip again.
+Чернеток: {}|Черновиков: {}|Drafts: {}
+Чернеток немає|Черновиков нет|No drafts
+Немає чернеток. Спершу запустіть без --render.|Нет черновиков. Сначала нарежьте видео.|No drafts. Clip a video first.
+Немає що збирати: відберіть кліпи, які ще не зібрані|Собирать нечего: отберите клипы, которые ещё не собраны|Nothing to render: keep clips that are not rendered yet
+{}: уже нарізано. Повторити: --force|{}: уже нарезано|{}: already clipped
+Нових кліпів немає (за період знайдено {}, усі вже завантажені)|Новых клипов нет (за период найдено {}, все уже загружены)|No new clips ({} found for the period, all already loaded)
+У {} немає кліпів за цей період, або такого каналу не існує|У {} нет клипов за этот период, или такого канала не существует|{} has no clips for this period, or there is no such channel
+Завантаження і розпізнавання кліпів|Загрузка и распознавание клипов|Loading clips and recognising speech
+Шукаю кліпи для акаунта|Ищу клипы для аккаунта|Searching for clips for the account
+{}: ще не вирішено кліпів: {}|{}: ещё не разобрано клипов: {}|{}: clips still to sort: {}
+Створено profiles/{}.yaml з шаблону: впишіть рамку камери, колір і CTA.|Создан профиль {}. Вид роликов меняется на вкладке «Стиль».|Profile {} created. Change the look of videos in the Style tab.
+Помилка: {}|Ошибка: {}|Error: {}
+Дивлюся ефір|Смотрю эфир|Watching the stream
+{}: нових чернеток {}, усього {}|{}: новых черновиков {}, всего {}|{}: new drafts {}, {} in total
+{}: спокійно|{}: спокойно|{}: quiet
+{} переглядів|{} просмотров|{} views
+{}: за цей період кліпів немає|{}: за этот период клипов нет|{}: no clips for this period
+✓ {}: {} с відео за {} с|✓ {}: {} с видео за {} с|✓ {}: {} s of video in {} s
+✓ {}: {} с відео за {} с, реклама з {} с|✓ {}: {} с видео за {} с, реклама с {} с|✓ {}: {} s of video in {} s, ad from {} s
+{}: реклама не вмістилася: перевірте її довжину й обрізку|{}: реклама не поместилась: проверьте её длину и обрезку|{}: the ad did not fit: check its length and trim
+Збережено: {}|Сохранено: {}|Saved: {}
+{} не знайдено в PATH|{} не найден в PATH|{} was not found in PATH
+Ролики зібрано: вони чекають у вкладці «Готове»|Ролики собраны: они ждут во вкладке «Готовое»|The videos are rendered and wait in the Ready tab
+Нових кліпів для збірки немає|Новых клипов для сборки нет|No new clips to render
+після обрізки лишилося менше секунди|после обрезки осталось меньше секунды|less than a second is left after trimming
+{}: реклами «{}» вже немає в папці, ролик буде без неї|{}: рекламы «{}» уже нет в папке, ролик будет без неё|{}: the ad «{}» is no longer in the folder, the video goes without it
+Покладіть .mp4 або .mkv у {} чи передайте --url|Положите .mp4 или .mkv в {} или вставьте ссылку|Put an .mp4 or .mkv into {} or paste a link
+{}: кадр за героєм не ввімкнено, бо в ролику є блок вебкамери|{}: кадр за героем не включён: в ролике есть блок вебкамеры|{}: follow the subject is off because the video has a webcam block
+{}: кадр за героєм не ввімкнено, бо облич не знайдено|{}: кадр за героем не включён: лиц не найдено|{}: follow the subject is off because no faces were found
+Відкриваю запис|Открываю запись|Opening the recording
+Завантаження|Загрузка|Downloading
+Не вдалося прочитати {}: {}|Не удалось прочитать {}: {}|Could not read {}: {}
+{}: немає відео або файл пошкоджений|{}: нет видео или файл повреждён|{}: no video or the file is damaged
+Не вдалося прочитати звук {}: {}|Не удалось прочитать звук {}: {}|Could not read the audio of {}: {}
+Не вдалося прочитати кадри {}|Не удалось прочитать кадры {}|Could not read the frames of {}
+Камеру знайдено автоматично → webcam: {x: {}, y: {}, w: {}, h: {}}|Камера найдена автоматически|The camera was found automatically
+Камеру не знайдено, гра займе весь екран. Якщо вона є, впишіть webcam у профіль.|Камера не найдена, игра займёт весь экран. Если она есть, укажите рамку на вкладке «Стиль».|No camera found, the game fills the screen. If there is one, set its frame in the Style tab.
+після обрізки й вирізання лишилося менше секунди|после обрезки и вырезания осталось меньше секунды|less than a second is left after trimming and cutting
+Музику не знайдено: assets/music/{}|Музыка не найдена: assets/music/{}|Music not found: assets/music/{}
+Модель YuNet завантажилась пошкодженою або її підмінили|Модель YuNet загрузилась повреждённой или её подменили|The YuNet model is damaged or was replaced
+Вставку не знайдено: assets/inserts/{}|Вставка не найдена: assets/inserts/{}|Insert not found: assets/inserts/{}
+Назва категорії: від 1 до 24 символів|Название категории: от 1 до 24 символов|Category name: 1 to 24 characters
+Мовлення в цьому кліпі розпізнати не вдалося|Речь в этом клипе распознать не удалось|The speech in this clip could not be recognised
+Whisper: {}|Whisper: {}|Whisper: {}
+процесор, бо CUDA недоступна: {}|процессор, потому что CUDA недоступна: {}|CPU, because CUDA is not available: {}
+немає відеокарти NVIDIA|нет видеокарты NVIDIA|no NVIDIA graphics card
+Не вдалося завантажити перекладач субтитрів (80 МБ), перевірте інтернет: {}|Не удалось скачать переводчик субтитров (80 МБ), проверьте интернет: {}|Could not download the caption translator (80 MB), check your internet: {}
+У проєкті Google не увімкнено YouTube Data API v3. Увімкніть і повторіть за кілька хвилин.|В проекте Google не включён YouTube Data API v3. Включите и повторите через несколько минут.|YouTube Data API v3 is not enabled in the Google project. Enable it and retry in a few minutes.
+Денний ліміт YouTube API вичерпано. Він оновлюється опівночі за тихоокеанським часом.|Дневной лимит YouTube API исчерпан. Он обновляется в полночь по тихоокеанскому времени.|The daily YouTube API limit is used up. It resets at midnight Pacific time.
+YouTube тимчасово обмежив кількість завантажень на цей канал. Спробуйте завтра.|YouTube временно ограничил количество загрузок на этот канал. Попробуйте завтра.|YouTube has temporarily limited uploads to this channel. Try tomorrow.
+На цьому акаунті Google немає каналу YouTube.|На этом аккаунте Google нет канала YouTube.|This Google account has no YouTube channel.
+YouTube відмовив: {}|YouTube отказал: {}|YouTube refused: {}
+Зв'язок із YouTube обривається. Перевірте в YouTube Studio, чи не з'явилося відео, і повторіть.|Связь с YouTube обрывается. Проверьте в YouTube Studio, не появилось ли видео, и повторите.|The connection to YouTube keeps dropping. Check YouTube Studio in case the video did appear, then retry.
+Цей ключ створено для сайту. Створіть новий із типом «Desktop app».|Этот ключ создан для сайта. Создайте новый с типом «Desktop app».|This key was made for a website. Create a new one of type Desktop app.
+У файлі немає ключа застосунку «Desktop app».|В файле нет ключа приложения «Desktop app».|The file has no Desktop app key.
+Спершу додайте файл ключа Google|Сначала добавьте файл ключа Google|Add the Google key file first
+Цей вхід застарів. Натисніть «Увійти в Google» у Вжику ще раз.|Этот вход устарел. Нажмите «Войти в Google» в Вжике ещё раз.|This sign-in has expired. Press Sign in to Google in Vzhyk again.
+Вхід скасовано|Вход отменён|Sign-in cancelled
+Не всі дозволи надано. Увійдіть ще раз і поставте обидві галочки.|Не все разрешения даны. Войдите ещё раз и поставьте обе галочки.|Not all permissions were given. Sign in again and tick both boxes.
+Перший рядок підпису - це назва: від 1 до 100 символів|Первая строка подписи - это название: от 1 до 100 символов|The first line of the caption is the title: 1 to 100 characters
+Опис для YouTube задовгий|Описание для YouTube слишком длинное|The YouTube description is too long
+YouTube не приймає знаки < та > у назві й описі|YouTube не принимает знаки < и > в названии и описании|YouTube does not accept < and > in the title and description
+Невідомий доступ до відео|Неизвестный доступ к видео|Unknown video visibility
+Спершу увійдіть у Google|Сначала войдите в Google|Sign in to Google first
+Це не той файл. Потрібен JSON, завантажений зі сторінки Clients у Google.|Это не тот файл. Нужен JSON, скачанный со страницы Clients в Google.|Wrong file. You need the JSON downloaded from the Clients page in Google.
+Немає зв'язку з Google: {}|Нет связи с Google: {}|No connection to Google: {}
+Немає зв'язку з YouTube: {}|Нет связи с YouTube: {}|No connection to YouTube: {}
+Дата публікації вже минула|Дата публикации уже прошла|The posting date has already passed
+Немає зв'язку з Google, доступ не відкликано: {}|Нет связи с Google, доступ не отозван: {}|No connection to Google, access was not revoked: {}
+Видаліть невдалі чернетки з {}, потім: run.bat --streamer {} --render|Удалите неудачные черновики из {}, потом: run.bat --streamer {} --render|Delete bad drafts from {}, then: run.bat --streamer {} --render
+Зупинено.|Остановлено.|Stopped.
+Ліцензія|Лицензия|Licence
+Вставте ключ|Вставьте ключ|Paste your key
+Ключ Вжика|Ключ Вжика|Vzhyk key
+Активувати|Активировать|Activate
+Купити ключ|Купить ключ|Buy a key
+Без обмежень. Власник ключа:|Без ограничений. Владелец ключа:|No limits. Key owner:
+Без ключа можна зібрати ще роликів:|Без ключа можно собрать ещё роликов:|Videos left without a key:
+Ключ не підходить. Скопіюйте його з повідомлення бота повністю.|Ключ не подходит. Скопируйте его из сообщения бота полностью.|This key does not work. Copy it from the bot message in full.
+Безплатні ролики закінчилися. Введіть ключ: шестерня вгорі праворуч → «Ліцензія»|Бесплатные ролики закончились. Введите ключ: шестерёнка вверху справа → «Лицензия»|Your free videos are used up. Enter a key: gear at the top right → “Licence”

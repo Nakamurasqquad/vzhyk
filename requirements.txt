@@ -1,0 +1,14 @@
+# Python 3.11+ (перевірено на Windows, Python 3.12). Ставити у venv, щоб не зачепити інші проєкти.
+# PyTorch не потрібен: Whisper працює через CTranslate2, а Silero VAD (ONNX) вбудований у faster-whisper.
+yt-dlp[default]>=2026.12.12
+faster-whisper>=1.2.1
+ctranslate2>=4.9
+sentencepiece>=0.2.1
+opencv-python>=4.10
+numpy>=2.0
+pydantic>=2.9
+PyYAML>=6.0
+rich>=13.0
+# CUDA 12 для CTranslate2 (близько 1,2 ГБ), окремий CUDA Toolkit не потрібен
+nvidia-cublas-cu12; sys_platform == "win32" or sys_platform == "linux"
+nvidia-cudnn-cu12>=9,<10; sys_platform == "win32" or sys_platform == "linux"
