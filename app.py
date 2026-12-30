@@ -32,6 +32,7 @@ import yaml
 import buffer_api
 import farm
 import keys
+import phone
 import roster
 import youtube
 from config import (ADS, INSERT_EXT, INSERTS, LANGUAGES, MUSIC, ROOT, VIDEO_EXT, Ad, Audio, Dirs, Montage, PipelineError,
@@ -43,7 +44,7 @@ from render import BADGE, BADGES, SWEAR, stops, track_path
 from words import LANGS, language, say, translated
 
 PORT = 47321
-VERSION = 12  # вікно звіряє, чи сервер не старіший за нього
+VERSION = 13  # вікно звіряє, чи сервер не старіший за нього
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 CHUNK = 4 * 1024 * 1024
 IDLE_EXIT = 180  # секунд без запитів від вікна
@@ -118,7 +119,8 @@ class Job:
                 env={**os.environ, "PYTHONUTF8": "1"}, creationflags=subprocess.CREATE_NO_WINDOW)
             self.state = {"id": self.state["id"] + 1, "running": True, "stopped": False, "action": action,
                           "renders": renders(args),
-                          "streamer": streamer, "target": target, "progress": None, "log": [], "exit": None}
+                          "streamer": streamer, "target": target, "progress": None, "log": [], "exit": None, "started": time.time()}
+            phone.jobs.append(self.state)
             threading.Thread(target=self._read, args=(self.proc, self.state), daemon=True).start()
 
     def _read(self, proc: subprocess.Popen, state: dict) -> None:
@@ -147,7 +149,7 @@ class Job:
             for part in live.glob("*.ts"):  # чернетки обірваної порції ще не потрапили у список
                 remove_parts(ROOT / "02_candidates" / state["streamer"], f"{part.stem}_*.mp4")
             shutil.rmtree(live, ignore_errors=True)
-        state["exit"], state["running"] = code, False
+        state["exit"], state["ended"], state["running"] = code, time.time(), False
 
     def stop(self) -> None:
         with self.lock:
@@ -467,7 +469,7 @@ def choose_folder(body: dict) -> dict:
 def look() -> dict:
     """Налаштування самого вікна. photo - коли поставили фото, 0 - фото немає."""
     saved = settings()
-    return {"lang": language(), "voice": saved.get("voice", True), "licence": keys.state(), "photo": saved.get("photo", 0) if PHOTO.exists() else 0,
+    return {"lang": language(), "voice": saved.get("voice", True), "licence": keys.state(), "bot": phone.view(), "photo": saved.get("photo", 0) if PHOTO.exists() else 0,
             **{key: saved.get(key, normal) for key, (normal, _, _) in LOOK.items()}}
 
 
@@ -475,6 +477,8 @@ def save_look(body: dict) -> dict:
     new = {key: min(high, max(low, int(body[key]))) for key, (_, low, high) in LOOK.items() if key in body}
     if "voice" in body:
         new["voice"] = bool(body["voice"])
+    if "bot_all" in body:
+        new["bot_all"] = bool(body["bot_all"])
     if body.get("lang") in LANGS:
         new["lang"] = body["lang"]
     if "key" in body:
@@ -763,6 +767,7 @@ ACTIONS = {
     "farm_connect": farm_connect, "farm_forget": lambda body: buffer_api.forget(), "farm_refresh": farm_refresh,
     "farm_account": lambda body: farm.save_account(str(body["account"]), body["settings"]), "farm_add": farm_add, "farm_item": farm_item,
     "stop": lambda body: (watcher if body.get("watch") else job).stop(), "streamer": add_streamer, "category": set_category, "quit": quit_app,
+    "bot_connect": lambda body: phone.pairing.clear() if body.get("cancel") else phone.connect(str(body["token"])), "bot_forget": lambda body: phone.forget(),
     "input": lambda body: os.startfile(Dirs(known(body["streamer"]), False).input),
 }
 
@@ -950,9 +955,10 @@ def main() -> None:
         if time.time() - old.stat().st_mtime > 30 * 86400:
             old.unlink(missing_ok=True)
     threading.Thread(target=pilot_loop, daemon=True).start()
+    phone.start(sys.modules[__name__])
     if "--no-window" not in sys.argv:
         open_window()
-    while not leaving.wait(5) and (job.state["running"] or watcher.state["running"] or upload["running"] or farm.awake()
+    while not leaving.wait(5) and (job.state["running"] or watcher.state["running"] or upload["running"] or farm.awake() or phone.active()
                                    or time.monotonic() - last_seen < IDLE_EXIT):
         pass
 

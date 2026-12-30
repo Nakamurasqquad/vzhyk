@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "vzhyk-build-$PID"
 # Лише перелічене: профілі, відео й ключі власника сюди не потраплять
-$files = 'app.py', 'buffer_api.py', 'config.py', 'download.py', 'farm.py', 'highlights.py', 'keys.py', 'live.py', 'main.py', 'media.py', 'render.py', 'roster.py', 'transcribe.py', 'words.py', 'youtube.py',
+$files = 'app.py', 'buffer_api.py', 'config.py', 'download.py', 'farm.py', 'highlights.py', 'keys.py', 'live.py', 'main.py', 'media.py', 'phone.py', 'render.py', 'roster.py', 'transcribe.py', 'words.py', 'youtube.py',
     'studio.html', 'words.txt', 'studio.bat', 'run.bat', 'requirements.txt', 'README.md', 'ОПИС.md', 'ЛІЦЕНЗІЇ.txt',
     'assets/yunet.onnx', 'assets/brand/avatar.png', 'assets/brand/mark.png', 'assets/brand/vzhyk.ico', 'profiles/_example.yaml'
 try {

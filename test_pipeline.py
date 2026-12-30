@@ -5,6 +5,7 @@ import json
 import re
 import tempfile
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -22,6 +23,7 @@ import farm
 import keys
 import live
 import main
+import phone
 import roster
 import transcribe
 import words as lingo
@@ -807,12 +809,12 @@ with tempfile.TemporaryDirectory() as d:
 
     # «Надсилати мені в Telegram»: ролик приходить власнику у свій час, а в Buffer не потрапляє
     letters, posts, fault = [], len(FakeBuffer.posts), []
-    def send_clip(cfg, path, seconds, text, **more):
+    def telegram(token, method, video, **fields):
         if fault:
-            raise RuntimeError(fault[0])
-        letters.append((cfg["key"], Path(path).name, text, more))
-    save_json(root / "bot.json", {"key": "k"})
-    farm.telegram_send = SimpleNamespace(CFG_FILE=root / "bot.json", send_clip=send_clip)
+            raise fault[0]
+        letters.append((token, video.name, fields["caption"]))
+    kept, phone.OLD, phone.read, phone.api, phone.time = (phone.OLD, phone.read, phone.api, phone.time), root / "bot.json", lambda _: {}, telegram, SimpleNamespace(sleep=lambda _: None)
+    save_json(root / "bot.json", {"telegram_token": "k", "telegram_chat_id": 1})
     farm.change(second, state="no")
     farm.save_account("ch2", {"on": True, "auto": True, "telegram": True, "streamers": ["other"], "text": "", "tags": ["kick"]})
     (folder / "в.mp4").write_bytes(b"x" * 900)
@@ -822,20 +824,21 @@ with tempfile.TemporaryDirectory() as d:
     with farm.changing() as data:
         farm.item(data, mine)["when"] = "2020-01-01T10:00"
     assert hand() == mine
-    fault[:] = ["немає зв'язку з Telegram"]
+    fault[:] = [config.Wait("Немає зв'язку з Telegram")]
     assert raises(buffer_api.Wait, lambda: farm.deliver(mine, lambda *_: None)) and state(mine)["state"] == "send"
-    fault[:] = ["Telegram 403: bot was blocked by the user"]
+    fault[:] = [PipelineError("Telegram відмовив: bot was blocked by the user")]
     farm.deliver(mine, lambda *_: None)
     assert state(mine)["state"] == "error" and "blocked" in state(mine)["error"]
     fault.clear(), farm.change(mine, state="send")
     farm.deliver(mine, lambda *_: None)
     farm.sync()
     assert state(mine)["state"] == "sent" and "post" not in state(mine) and len(FakeBuffer.posts) == posts and farm.view()["telegram"]
-    assert letters == [("k", "в.mp4", letters[0][2], {"parse_mode": "HTML"})] and "<b>Я &lt;3</b>" in letters[0][2] and "<code>#other #kick</code>" in letters[0][2]
-    save_json(root / "telegram-other.json", {"key": "own"})  # окремий бот стримера
+    assert letters == [("k", "в.mp4", letters[0][2])] and "<b>Я &lt;3</b>" in letters[0][2] and "<code>#other #kick</code>" in letters[0][2]
+    save_json(root / "telegram-other.json", {"telegram_token": "own", "telegram_chat_id": 1})  # окремий бот стримера
     farm.to_telegram(state(mine), folder / "в.mp4", False)
     farm.to_telegram({**state(mine), "streamer": "third"}, folder / "в.mp4", False)
     assert [x[0] for x in letters] == ["k", "own", "k"]
+    phone.OLD, phone.read, phone.api, phone.time = kept
 
 # категорія стримера: Dota, CS та IRL переважують розмови, казино нічого не каже
 assert roster.guess(["Just Chatting"] * 6 + ["Dota 2"] * 3) == "Dota 2" and roster.guess(["Just Chatting"] * 9 + ["Dota 2"]) == "Розмови"
@@ -929,7 +932,7 @@ assert lingo.say("Моя назва", "ru") == "Моя назва" and lingo.say
 with tempfile.TemporaryDirectory() as d:
     config.SETTINGS, app.PHOTO, kept = Path(d, "_settings.json"), Path(d, "_background.jpg"), (config.SETTINGS, app.PHOTO)
     config.change_settings(save_dir="D:/x")
-    assert app.save_look({"clear": 500, "lang": "ru", "voice": False}) | {"photo": 0} == {"licence": keys.state(), "lang": "ru", "voice": False, "photo": 0, "clear": 85, "blur": 18, "dim": 50}
+    assert app.save_look({"clear": 500, "lang": "ru", "voice": False}) | {"photo": 0} == {"licence": keys.state(), "bot": phone.view(), "lang": "ru", "voice": False, "photo": 0, "clear": 85, "blur": 18, "dim": 50}
     assert config.settings()["save_dir"] == "D:/x" and app.save_look({"lang": "xx"})["lang"] == "ru"
     assert raises(PipelineError, lambda: app.save_look({"photo": base64.b64encode(b"<svg>").decode()})) and not app.PHOTO.exists()
     assert app.save_look({"photo": base64.b64encode(b"\xff\xd8\xff1").decode()})["photo"] and b'lang="ru" data-look="{&quot;lang' in app.page()
@@ -961,5 +964,89 @@ with tempfile.TemporaryDirectory() as d:
     assert raises(PipelineError, lambda: app.save_look({"key": body})) and app.save_look({"key": f" {good}\n"})["licence"]["who"] == "@нік"
     assert keys.allowed("b/2")
     config.SETTINGS, keys.TRIAL, keys.N = kept
+
+# бот Telegram: лише з ключем, лише для того, хто назвав код; ролики йдуть один раз, а стара кнопка нову роботу не зупиняє
+with tempfile.TemporaryDirectory() as d:
+    store, said, refuse, started, licensed = {}, [], [], [], [False]
+    def telegram(method, url, data, headers):
+        name = url.rpartition("/")[2]
+        if refuse:
+            raise refuse.pop()
+        if name == "sendVideo":
+            assert headers["Content-Type"].startswith("multipart") and b"FILM" in data
+            said.append("ролик")
+        elif name == "sendMessage":
+            said.append(json.loads(data))
+        return 200, {}, json.dumps({"ok": True, "result": {"username": "my_bot"} if name == "getMe" else {}}).encode()
+    parts = ("OLD", "read", "write", "call", "Dirs", "probe", "keys", "settings", "time", "open_page")
+    kept = [getattr(phone, name) for name in parts]
+    phone.OLD, phone.read, phone.write, phone.call = Path(d, "none"), lambda f: store.get(f, {}), store.__setitem__, telegram
+    phone.Dirs, phone.probe, phone.settings = lambda s, t: Dirs(s, t, Path(d)), lambda p: {"duration": 9}, lambda: {}
+    phone.keys, phone.time = SimpleNamespace(owned=lambda: licensed[0]), SimpleNamespace(time=time.time, sleep=lambda _: None)
+    phone.open_page = lambda link: ({"extractor_key": "TwitchVod", "uploader_id": "avice"}, "")
+    letter = lambda who, text, kind="private": {"from": {"id": who}, "chat": {"id": who, "type": kind}, "text": text}
+    token = "123456:" + "a" * 35
+    assert raises(PipelineError, lambda: phone.connect(token)) and not phone.pairing  # без ключа
+    licensed[0] = True
+    assert raises(PipelineError, lambda: phone.connect("123")) and not phone.pairing
+    phone.connect(f"Use this token: {token} Keep it")
+    code = phone.view()["pair"]["code"]
+    phone.pair(letter(5, "/start")), phone.pair(letter(-9, code, "group"))
+    assert not phone.connected() and token not in json.dumps(phone.view())
+    phone.pair(letter(7, f"/start {code}"))
+    own = phone.account()
+    assert own == {"token": token, "name": "my_bot", "chat": 7} and phone.active() and not phone.pairing and len(said) == 1
+    phone.connect(token)
+    for _ in range(phone.TRIES):
+        phone.pair(letter(5, "00"))
+    assert not phone.pairing and phone.account()["chat"] == 7  # код не вгадати перебором
+
+    job = SimpleNamespace(state={"id": 1, "running": False}, stop=lambda: started.append("stop"))
+    def run(body):
+        started.append(body)
+        job.state = {"id": 2, "running": True, "stopped": False, "renders": True, "action": "url", "streamer": "avice", "progress": None,
+                     "log": [{"text": "Нових кліпів для збірки немає", "level": "warn"}], "started": time.time() - 5}
+        phone.jobs.append(job.state)
+    desk = SimpleNamespace(run=run, job=job, watcher=SimpleNamespace(state={"id": 0, "running": False}), streamers=lambda: ["avice"], Conflict=app.Conflict,
+                           people=lambda: [{"name": "a", "channel": "twitch.tv/a", "live": None}, {"name": "b", "channel": "kick.com/b", "live": {"game": ""}}, {"name": "без каналу", "channel": "", "live": None}])
+    push = lambda who, data, text="": phone.handle(own, desk, {"callback_query": {"id": "1", "from": {"id": who}, "data": data, "message": {"chat": {"id": 7}, "text": text}}})
+    said.clear()
+    phone.handle(own, desk, {"message": letter(5, "https://twitch.tv/videos/1")}), push(5, "cut:5", "https://twitch.tv/videos/1")
+    assert not said and not started  # чужий
+    phone.handle(own, desk, {"message": letter(7, "глянь https://twitch.tv/videos/1")})
+    assert "cut:5" in json.dumps(said[-1]) and not started
+    phone.handle(own, desk, {"message": letter(7, "kick.com/n1kki_fn")})
+    assert said[-1]["text"] == "https://kick.com/n1kki_fn" and "watch" in json.dumps(said[-1])
+    phone.handle(own, desk, {"message": letter(7, "/streamers")})
+    assert [b["callback_data"] for row in said[-1]["reply_markup"]["inline_keyboard"] for b in row] == ["who:b", "who:a"]
+    push(7, "cut:5", "https://twitch.tv/videos/1\n\nСкільки?")
+    assert started == [{"streamer": "avice", "action": "url", "url": "https://twitch.tv/videos/1", "auto": "5"}] and phone.asked == [job.state]
+    push(7, "stop:job:1")
+    assert "stop" not in started
+    push(7, "stop:job:2")
+    assert started[-1] == "stop"
+    # без зв'язку ролик лишається в черзі, потім іде рівно один раз; чорновий файл і старий ролик не йдуть
+    folder = Dirs("avice", False, Path(d)).ready
+    for name in ("новий.mp4", "x.part.mp4", "старий.mp4"):
+        (folder / name).write_bytes(b"FILM")
+    app.os.utime(folder / "старий.mp4", (1, 1))
+    said.clear(), refuse.extend([OSError()] * 3)
+    assert raises(config.Wait, phone.step) and not said
+    phone.step(), phone.step()
+    assert said == ["ролик"] and phone.jobs and config.title_of(Path("a [v12]_01.mp4")) == "a #1"
+    job.state |= {"running": False, "ended": time.time() + 1}
+    phone.step(), phone.step()
+    assert len(said) == 2 and phone.say("Нових кліпів для збірки немає") in said[1]["text"] and not phone.jobs and not phone.asked
+    # зібране у вікні: з вимкненим перемикачем не йде, а ролики автопілота йдуть за його розкладом
+    (folder / "ще.mp4").write_bytes(b"FILM")
+    phone.settings = lambda: {"bot_all": False}
+    assert not phone.ready(job.state, False) and phone.ready(job.state, True) and not phone.ready(job.state | {"action": "farm"}, True)
+    licensed[0] = False
+    phone.jobs.append(job.state), phone.step()
+    assert len(said) == 2 and not phone.jobs
+    phone.forget()
+    assert not phone.connected()
+    for name, value in zip(parts, kept):
+        setattr(phone, name, value)
 
 print("OK")

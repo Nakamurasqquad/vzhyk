@@ -363,10 +363,15 @@ def change_settings(**new) -> None:
     save_json(SETTINGS, settings() | new)
 
 
+def title_of(video: Path) -> str:
+    """Назва ролика для людей: без номера запису, а «_01» стає «#1»."""
+    name = re.sub(r"_(\d\d)$", lambda m: f" #{int(m[1])}", re.sub(r" \[[^\]]+\]", "", video.stem))
+    return " ".join(name.split())
+
+
 def save_video(video: Path, streamer: str) -> Path:
     """Копіює готовий ролик у папку стримера. Старіші версії не перезаписує; той самий файл вдруге не копіює."""
-    name = re.sub(r"_(\d\d)$", lambda m: f" #{int(m[1])}", re.sub(r" \[[^\]]+\]", "", video.stem))
-    name = " ".join(name.split())[:110].strip(". ") or "ролик"
+    name = title_of(video)[:110].strip(". ") or "ролик"
     folder = save_dir() / streamer
     try:
         folder.mkdir(parents=True, exist_ok=True)

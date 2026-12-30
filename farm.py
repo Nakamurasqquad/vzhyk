@@ -6,7 +6,6 @@
 """
 import json
 import re
-import sys
 import uuid
 from collections import Counter
 from contextlib import contextmanager
@@ -20,16 +19,11 @@ from typing import NamedTuple
 from pydantic import Field, ValidationError, field_validator, model_validator
 
 import buffer_api
+import phone
 import roster
 import youtube
 from config import ROOT, Dirs, PipelineError, Strict, Wait, load_profile, locked
 from render import mask
-
-sys.path.append(str(Path.home() / "Desktop" / "боти" / "Кліп-бот"))
-try:
-    import telegram_send  # бот власника, який уже шле йому кліпи зі стріму
-except ImportError:
-    telegram_send = None  # shortcut: на інших ПК цього бота немає, тож немає й вибору «у Telegram»; знадобиться іншим - додати свій
 
 STORE = ROOT / "profiles" / "_accounts.json"
 
@@ -424,16 +418,9 @@ def take_back(wanted: str) -> None:
 
 
 def to_telegram(i: dict, path: Path, paid: bool) -> None:
-    if not telegram_send:
-        raise PipelineError("Кліп-бота, через якого ролики йдуть у Telegram, на цьому ПК не знайдено")
     note = "\n\nУ ролику є реклама: публікуючи, увімкніть позначку про неї." if paid else ""
     text = f"{escape(i['streamer'])}\n<b>{escape(i['title'])}</b>{note}\n\nПідпис (натисніть, щоб скопіювати):\n<code>{escape(i['text'][:600])}</code>"  # Telegram бере до 1024 символів
-    common = Path(telegram_send.CFG_FILE)
-    own = common.with_name(f"telegram-{i['streamer']}.json")  # у стримера може бути окремий бот
-    try:
-        telegram_send.send_clip(json.loads((own if own.is_file() else common).read_text("utf-8-sig")), str(path), i["seconds"], text, parse_mode="HTML")
-    except RuntimeError as e:  # відмова самого Telegram - помилка ролика, а без зв'язку спробуємо пізніше
-        raise (PipelineError if re.search(r"Telegram 4(?!29)", str(e)) else Wait)(f"Ролик не надіслано: {e}") from e
+    phone.send(path, i["seconds"], text, i["streamer"])
 
 
 def deliver(wanted: str, progress) -> dict | None:
@@ -707,5 +694,5 @@ def view() -> dict:
         if DAY_FULL.search(i.get("error") or ""):
             i["error"] = "На той день у Buffer вже немає місця. «Повторити» поставить ролик на вільний день."
     names = {a["id"]: f"{a['name']} · {a['site']}" for a in rows}
-    return {"connected": buffer_api.connected(), "telegram": bool(telegram_send), "accounts": rows, "queue": shown, "synced": data.get("synced"),
+    return {"connected": buffer_api.connected(), "telegram": phone.connected(), "accounts": rows, "queue": shown, "synced": data.get("synced"),
             "compare": table(measured(data["queue"]), lambda i: names[i["account"]])}

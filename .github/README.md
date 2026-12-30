@@ -10,6 +10,7 @@
 3. Ставит камеру над игрой, добавляет субтитры и сохраняет ролики для TikTok, Shorts и Reels.
 
 Ещё он режет прямой эфир, пока тот идёт: скажите «клип», и последние 30 секунд станут роликом. Интерфейс и субтитры на русском, украинском и английском.
+Подключите своего бота Telegram, и Вжиком можно управлять с телефона: присылаете ссылку, готовые ролики приходят туда же (нужен ключ).
 Видео обрабатывается на вашем компьютере.
 
 ## Цена
@@ -37,6 +38,7 @@ Windows 10 или 11 (64-бит), интернет, до 7 ГБ на диске.
 
 Vzhyk turns a long Twitch, Kick or YouTube stream into vertical videos with subtitles. It finds the loud and funny moments from sound, chat and speech, puts the camera
 above the game and saves videos for TikTok, Shorts and Reels. It can also cut a live stream: say "clip" and the last 30 seconds become a video.
+Connect your own Telegram bot to control it from your phone: send a link, get finished videos back (needs a key).
 Everything runs on your PC. Windows 10 or 11 (64-bit); an NVIDIA card makes it much faster.
 
 The first 3 videos are free. After that you need a key: one payment, no subscription. [Get a key](https://t.me/vzhyksellbot?start=github), then paste it under the gear → "Licence".
@@ -47,6 +49,6 @@ Do not turn your antivirus off: read the code or build the installer yourself. T
 ## Українською
 
 Вжик робить зі стріму Twitch, Kick чи YouTube вертикальні ролики із субтитрами: сам знаходить моменти, ставить камеру над грою й зберігає для TikTok, Shorts і Reels.
-Скажіть в ефірі «кліп», і останні 30 секунд стануть роликом. Усе працює на вашому ПК.
+Скажіть в ефірі «кліп», і останні 30 секунд стануть роликом. Підключіть свого бота Telegram - і керуйте з телефона (потрібен ключ). Усе працює на вашому ПК.
 
 3 ролики безплатно, далі ключ: одна оплата, без підписки. [Купити ключ](https://t.me/vzhyksellbot?start=github), потім шестерня → «Ліцензія». Докладна інструкція: [README.md](../README.md).

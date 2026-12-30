@@ -766,7 +766,41 @@ Kick не віддає цей кліп|Kick не отдаёт этот клип|
 Можна до {} хештегів|Можно до {} хештегов|Up to {} hashtags are allowed
 Зняти можна лише те, що чекає в розкладі|Снять можно только то, что ждёт в расписании|Only videos waiting in the schedule can be removed
 Це відео вже на YouTube. Зніміть його з розкладу або видаліть у YouTube Studio.|Это видео уже на YouTube. Снимите его с расписания или удалите в YouTube Studio.|This video is already on YouTube. Unschedule or delete it in YouTube Studio.
-Кліп-бота, через якого ролики йдуть у Telegram, на цьому ПК не знайдено|Клип-бот, через который ролики идут в Telegram, на этом ПК не найден|The bot that sends videos to Telegram was not found on this PC
+Бот Telegram не підключено: шестерня вгорі праворуч → «Telegram»|Бот Telegram не подключён: шестерёнка справа вверху → «Telegram»|The Telegram bot is not connected: gear at the top right → “Telegram”
+Немає зв'язку з Telegram|Нет связи с Telegram|No connection to Telegram
+Telegram просить зачекати: забагато повідомлень|Telegram просит подождать: слишком много сообщений|Telegram asks to wait: too many messages
+Telegram відмовив: {}|Telegram отказал: {}|Telegram refused: {}
+Токен не підходить. Скопіюйте його з повідомлення @BotFather повністю.|Токен не подходит. Скопируйте его из сообщения @BotFather полностью.|The token does not work. Copy it in full from the @BotFather message.
+Цим ботом уже керує інша програма. Створіть для Вжика окремого.|Этим ботом уже управляет другая программа. Создайте для Вжика отдельного.|Another program already runs this bot. Create a separate one for Vzhyk.
+Бот працює лише з ключем Вжика|Бот работает только с ключом Вжика|The bot works only with a Vzhyk key
+Збій бота: {}. Подробиці у studio.log|Сбой бота: {}. Подробности в studio.log|Bot failure: {}. Details are in studio.log
+Вжик слухає. Надішліть посилання на стрім Twitch, Kick чи YouTube, і я наріжу його на ролики. Посилання на канал відкриє його ефір і кліпи.|Вжик слушает. Пришлите ссылку на стрим Twitch, Kick или YouTube, и я нарежу его на ролики. Ссылка на канал откроет его эфир и клипы.|Vzhyk is listening. Send a link to a Twitch, Kick or YouTube stream and I will cut it into videos. A channel link opens its live stream and clips.
+Готові ролики прийдуть сюди. Комп'ютер має бути ввімкнений, а Вжик запущений.|Готовые ролики придут сюда. Компьютер должен быть включён, а Вжик запущен.|Finished videos will come here. The computer must be on and Vzhyk running.
+Що робить Вжик|Что делает Вжик|What Vzhyk is doing
+Кліпи за тиждень|Клипы за неделю|Clips of the week
+Скільки роликів зробити?|Сколько роликов сделать?|How many videos to make?
+Кого нарізати?|Кого нарезать?|Who to cut?
+Стримерів ще немає. Надішліть посилання на канал.|Стримеров ещё нет. Пришлите ссылку на канал.|No streamers yet. Send a link to a channel.
+Готуюся|Готовлюсь|Getting ready
+Зупинити|Остановить|Stop
+Зараз Вжик вільний.|Сейчас Вжик свободен.|Vzhyk is free now.
+Оновити|Обновить|Refresh
+Почав. Готові ролики надсилатиму сюди.|Начал. Готовые ролики пришлю сюда.|Started. I will send finished videos here.
+Токен бота|Токен бота|Bot token
+Готові ролики приходять у вашого бота, і звідти ж можна попросити нові: надішліть йому посилання на стрім.|Готовые ролики приходят в вашего бота, и оттуда же можно попросить новые: пришлите ему ссылку на стрим.|Finished videos come to your bot, and you can ask it for new ones: send it a link to a stream.
+Працює з ключем Вжика.|Работает с ключом Вжика.|Needs a Vzhyk key.
+Відкрити бота й натиснути Start|Открыть бота и нажать Start|Open the bot and press Start
+Або знайдіть у Telegram|Или найдите в Telegram|Or find
+і надішліть йому код|и пришлите ему код|in Telegram and send it the code
+. Код діє 10 хвилин.|. Код действует 10 минут.|. The code works for 10 minutes.
+Підключено:|Подключено:|Connected:
+ваш бот|ваш бот|your bot
+Надсилати всі готові ролики|Присылать все готовые ролики|Send all finished videos
+Вимкнено - прийдуть лише ті, що ви попросили в боті. Щоб він відповідав, комп'ютер має бути ввімкнений, а Вжик запущений.|Выключено - придут только те, что вы попросили в боте. Чтобы он отвечал, компьютер должен быть включён, а Вжик запущен.|Off: only the ones you asked the bot for will come. For it to answer, the computer must be on and Vzhyk running.
+Відключити|Отключить|Disconnect
+1. Відкрийте|1. Откройте|1. Open
+, надішліть /newbot і придумайте боту назву.|, отправьте /newbot и придумайте боту имя.|, send /newbot and pick a name for the bot.
+2. Скопіюйте токен із його відповіді й вставте сюди.|2. Скопируйте токен из его ответа и вставьте сюда.|2. Copy the token from its reply and paste it here.
 30–60 с|30–60 с|30–60 s
 понад 60 с|больше 60 с|over 60 s
 Для висновків замало даних: роликів зі статистикою {}, потрібно щонайменше {}.|Для выводов мало данных: роликов со статистикой {}, нужно не меньше {}.|Not enough data for conclusions: {} videos have statistics, at least {} are needed.

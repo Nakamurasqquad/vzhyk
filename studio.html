@@ -405,6 +405,7 @@ body.glass::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
     <div id="glass" class="stack"></div></div>
   <div class="group"><h3>Ефір</h3><label class="check toggle"><span class="grow">Кліп за словом «кліп»</span><input id="voice" class="switch" type="checkbox"></label>
     <small class="dim">Поки Вжик дивиться ефір, скажіть «кліп», і останні 30 секунд стануть готовим роликом. Він з'явиться за кілька хвилин.</small></div>
+  <div id="bot" class="group"></div>
   <div class="group"><h3>Програма</h3><button id="saveDirBtn"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Куди зберігати ролики…</button><button id="mode"></button></div>
   <form id="licence" class="group"><h3>Ліцензія</h3><small id="owned" class="dim" role="status"></small>
     <div class="row"><input id="key" class="grow" autocomplete="off" spellcheck="false" placeholder="Вставте ключ" aria-label="Ключ Вжика"><button>Активувати</button></div>
@@ -523,7 +524,23 @@ function drawLook() {
   for (const b of $("langs").children) b.setAttribute("aria-pressed", b.dataset.lang === SKIN.lang);
   const { who, left, buy } = SKIN.licence;
   $("owned").textContent = who ? "Без обмежень. Власник ключа: " + who : "Без ключа можна зібрати ще роликів: " + left;
-  $("key").parentElement.hidden = !!who; $("buy").hidden = !!who || !buy; $("buy").href = buy;
+  $("key").parentElement.hidden = !!who; $("buy").hidden = !!who || !buy; $("buy").href = buy; drawBot();
+}
+let botTimer;
+function drawBot() { // на телефоні: ролики приходять у свого бота, і звідти ж можна попросити нові
+  const { on, name, all, trouble, pair } = SKIN.bot, key = JSON.stringify([SKIN.bot, !!SKIN.licence.who]), box = $("bot"), small = (...kids) => h("small", { className: "dim" }, ...kids);
+  clearTimeout(botTimer); if (pair) botTimer = setTimeout(attempt(async () => { SKIN = await api("look", {}); drawLook(); }), 2000);
+  if (box.dataset.key === key) return; box.dataset.key = key; // інакше стерли б токен, який саме вставляють
+  const act = (label, name, body, className = "") => h("button", { type: "button", className, onclick: attempt(async () => { await api(name, body()); SKIN = await api("look", {}); drawLook(); }) }, label);
+  const link = (href, text) => h("a", { href, target: "_blank", rel: "noopener" }, text), error = trouble ? h("small", { className: "error", role: "alert" }, trouble) : null;
+  const token = h("input", { type: "password", className: "grow", autocomplete: "off", placeholder: "Токен бота", "aria-label": "Токен бота" });
+  const about = small("Готові ролики приходять у вашого бота, і звідти ж можна попросити нові: надішліть йому посилання на стрім.");
+  box.replaceChildren(...[h("h3", {}, "Telegram"), ...!SKIN.licence.who ? [about, small("Працює з ключем Вжика.")]
+    : pair ? [link(pair.link, "Відкрити бота й натиснути Start"), small("Або знайдіть у Telegram ", h("b", {}, "@" + pair.name), " і надішліть йому код ", h("b", {}, pair.code), ". Код діє 10 хвилин."), act("Скасувати", "bot_connect", () => ({ cancel: true }))]
+    : on ? [small("Підключено: ", h("b", {}, name ? "@" + name : "ваш бот")), h("label", { className: "check toggle" }, h("span", { className: "grow" }, "Надсилати всі готові ролики"), h("input", { type: "checkbox", className: "switch", checked: all, onchange: e => attempt(() => setLook({ bot_all: e.target.checked }))() })),
+      small("Вимкнено - прийдуть лише ті, що ви попросили в боті. Щоб він відповідав, комп'ютер має бути ввімкнений, а Вжик запущений."), act("Відключити", "bot_forget", () => ({}))]
+    : [about, small("1. Відкрийте ", link("https://t.me/BotFather", "@BotFather"), ", надішліть /newbot і придумайте боту назву."), small("2. Скопіюйте токен із його відповіді й вставте сюди."),
+      h("div", { className: "row" }, token, act("Підключити", "bot_connect", () => ({ token: token.value })))], error].filter(Boolean));
 }
 const setLook = async body => { SKIN = await api("look", body); drawLook(); saved(); };
 let lookTimer;
@@ -1642,7 +1659,7 @@ $("stop").onclick = attempt(() => api("stop", {}));
 async function poll() { // робота, яка скінчилася до відкриття вікна, не новина: тому was спершу дорівнює job
   const { version, job, watch, streamers, categories, youtube, farm } = await api("state");
   if (!localStorage.mode) setMode((localStorage.mode = streamers.length ? "full" : "simple") === "simple");
-  if (version !== 12) throw new Error("Вжик оновлено. Закрийте це вікно й запустіть Вжик ще раз.");
+  if (version !== 13) throw new Error("Вжик оновлено. Закрийте це вікно й запустіть Вжик ще раз.");
   const was = S.view ? S.job : job, wasUp = S.youtube.upload; S.job = job; S.youtube = youtube; S.people = streamers; S.categories = categories; S.pilot = farm;
   if (S.cat && !categories.includes(S.cat)) setCategory(""); // свою категорію звільнили
   if (!S.view) await show(localStorage.view || (farm.connected || youtube.channel ? "week" : "editor"));

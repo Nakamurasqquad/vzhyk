@@ -43,9 +43,13 @@ def state() -> dict:
     return {"who": found and (found.get("who") or f"№ {found.get('n')}"), "left": max(0, FREE - len(tried())), "buy": BUY}
 
 
+def owned() -> bool:
+    return bool(read(settings().get("key", "")))
+
+
 def allowed(video: str) -> bool:
     """Чи можна зібрати ролик. Зібраний раніше можна перезбирати скільки завгодно."""
-    return bool(read(settings().get("key", ""))) or video in (done := tried()) or len(done) < FREE
+    return owned() or video in (done := tried()) or len(done) < FREE
 
 
 def used(video: str) -> None:
