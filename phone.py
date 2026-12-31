@@ -14,10 +14,11 @@ from html import escape
 from pathlib import Path
 
 import keys
+import roster
 from config import Dirs, PipelineError, Wait, channel_of, load_profile, profile_of, settings, title_of
 from download import open_page, page_channel
 from media import probe, run_ffmpeg, video_encoder
-from words import say
+from words import language, say
 from youtube import call, read, write
 
 API = "https://api.telegram.org"
@@ -25,7 +26,12 @@ FILE = "telegram.json"
 OLD = Path.home() / "Desktop" / "боти" / "Кліп-бот" / "clip_bot.json"  # бот, який автор під'єднав ще до цього файлу
 LIMIT = 49 * 1024 * 1024  # бот може надіслати до 50 МБ
 CODE_LIFE, TRIES = 600, 10  # скільки секунд діє код підключення і скільки разів можна помилитися
-COUNTS, PERIOD = (3, 5, 10), "7d"
+# Замовлення їде в самій кнопці: джерело, скільки роликів, за який час узяти кліпи, мова субтитрів
+COUNTS, ENDLESS = ("1", "3", "5", "10", "15"), "0"
+BEST = 5  # до кінця ефіру збираємо лише моменти, які серед стількох найкращих за цей ефір
+PERIODS = {"24h": "За добу", "7d": "За тиждень", "30d": "За місяць", "all": "За весь час"}
+SUBTITLES = {"": "Визначати автоматично", "uk": "Українська", "ru-uk": "Українська з російської", "ru": "Російська", "en": "Англійська"}
+TONGUES = {"uk": "Українська", "ru": "Русский", "en": "English"}
 pairing: dict = {}  # бот, який зараз підключають: token, name, code, until, tries
 names: dict[str, str] = {}  # токен -> нік бота
 jobs: list[dict] = []  # роботи, з яких ще не все надіслано
@@ -124,45 +130,129 @@ def pair(message: dict) -> None:
     own = {"token": pairing["token"], "name": pairing["name"], "chat": message["chat"]["id"]}
     write(FILE, own)
     pairing.clear()
-    greet(own)
+    menu(own)
 
 
 # --- Розмова -----------------------------------------------------------------
 
-def tell(own: dict, text: str, *rows: list[tuple[str, str]]) -> None:
-    """rows - рядки кнопок: напис і команда."""
-    api(own["token"], "sendMessage", chat_id=own["chat"], text=text[:4000], link_preview_options={"is_disabled": True},
-        reply_markup={"inline_keyboard": [[{"text": name, "callback_data": data} for name, data in row] for row in rows]})
+def tell(own: dict, text: str, *rows: list[tuple[str, str]], at: int = 0) -> None:
+    """rows - рядки кнопок: напис і команда. at - яке повідомлення переписати, щоб меню не множилося в чаті."""
+    fields = {"chat_id": own["chat"], "text": text[:4000], "link_preview_options": {"is_disabled": True},
+              "reply_markup": {"inline_keyboard": [[{"text": name, "callback_data": data} for name, data in row] for row in rows]}}
+    if at:
+        try:
+            api(own["token"], "editMessageText", message_id=at, **fields)
+            return
+        except Wait:
+            raise
+        except PipelineError as e:
+            if "not modified" in str(e):  # натиснули те, що вже вибрано
+                return
+    api(own["token"], "sendMessage", **fields)
 
 
-def greet(own: dict) -> None:
-    tell(own, say("Вжик слухає. Надішліть посилання на стрім Twitch, Kick чи YouTube, і я наріжу його на ролики. Посилання на канал відкриє його ефір і кліпи.") + "\n\n" + say("Готові ролики прийдуть сюди. Комп'ютер має бути ввімкнений, а Вжик запущений."),
-         [(say("Стримери"), "people"), (say("Що робить Вжик"), "status")])
+def back(*more: tuple[str, str]) -> list[tuple[str, str]]:
+    return [*more, ("‹ " + say("Меню"), "menu")]
 
 
-def offer(own: dict, link: str) -> None:
-    """Що зробити з посиланням. Кнопки беруть його з цього ж повідомлення, тож працюють і після перезапуску Вжика."""
-    if channel := channel_of(link):
-        tell(own, f"https://{channel}", [(say("Дивитися ефір"), "watch")], [(say("Кліпи за тиждень"), "clips")])
-    else:
-        tell(own, f"{link}\n\n" + say("Скільки роликів зробити?"), [(str(n), f"cut:{n}") for n in COUNTS])
+def doing() -> list[tuple[str, str]]:
+    return [("⏳ " + say("Що робить Вжик"), "status")]
 
 
-def people(own: dict, desk) -> None:
-    found = sorted((p for p in desk.people() if channel_of(p["channel"]) and len(p["name"].encode()) < 60), key=lambda p: not p["live"])[:40]
+def menu(own: dict, at: int = 0) -> None:
+    tell(own, say("Виберіть стримера, скільки роликів зробити і звідки їх узяти. Або надішліть посилання на канал чи запис Twitch, Kick або YouTube.") + "\n\n"
+         + say("Готові ролики прийдуть сюди. Комп'ютер має бути ввімкнений, а Вжик запущений."),
+         [("🎬 " + say("Зробити ролики"), "people")], doing(), [("🌐 " + say("Мова"), "lang")], at=at)
+
+
+def tongue(own: dict, at: int = 0) -> None:
+    tell(own, say("Мова бота і вікна Вжика. Мову субтитрів вибирайте в самому замовленні."),
+         *[[(("✓ " if code == language() else "") + title, "lang:" + code)] for code, title in TONGUES.items()], back(), at=at)
+
+
+def crew(desk) -> list[dict]:
+    """Стримери з ефірами. Поки вікно закрите, ефіри ніхто не перевіряє, тому чекаємо на свіжу відповідь."""
+    desk.people()
+    if roster.busy.acquire(timeout=8):
+        roster.busy.release()
+    return desk.people()
+
+
+def people(own: dict, desk, at: int = 0) -> None:
+    found = sorted((p for p in crew(desk) if channel_of(p["channel"]) and len(p["name"].encode()) < 60), key=lambda p: not p["live"])[:40]
     rows = [[(("🔴 " if p["live"] else "") + p["name"], "who:" + p["name"]) for p in found[i:i + 2]] for i in range(0, len(found), 2)]
-    tell(own, say("Кого нарізати?") if rows else say("Стримерів ще немає. Надішліть посилання на канал."), *rows)
+    tell(own, say("Кого нарізати? Червоне коло - зараз в ефірі. Нового стримера додасть посилання на його канал.") if rows
+         else say("Стримерів ще немає. Надішліть посилання на канал."), *rows, back(), at=at)
 
 
-def status(own: dict, desk) -> None:
+def clips_of(link: str) -> str:
+    return say("Готові кліпи") + (" Kick" if channel_of(link).startswith("kick") else " Twitch")
+
+
+def summary(name: str, link: str, order: str) -> str:
+    """Замовлення словами. Кнопки беруть посилання з цього тексту, тож працюють і після перезапуску Вжика."""
+    source, count, period, lang = order.split(":")
+    told = {"clips": f"{clips_of(link)}: {say(PERIODS[period]).lower()}", "watch": say("Прямий ефір: ріжу, поки він іде"), "url": say("Запис стріму")}[source]
+    amount = say("найкращі моменти до кінця ефіру") if count == ENDLESS else count
+    return "\n".join([*[name] * bool(name), link, "", told, f"{say('Роликів')}: {amount}", f"{say('Субтитри')}: {say(SUBTITLES.get(lang, 'Як у стримера'))}"])
+
+
+def offer(own: dict, desk, link: str, order: str = "", at: int = 0, words: bool = False) -> None:
+    """Картка замовлення: кожна кнопка несе його все, зі своєю зміною. words - вибір мови субтитрів."""
+    channel = channel_of(link)
+    name, link = profile_of(channel) if channel else "", f"https://{channel}" if channel else link
+    if not order:  # чий це запис, дізнаємося, лише коли відкриємо його
+        lang = "-" if not channel else name in desk.streamers() and desk.raw_profile(name).language or ""
+        order = f"{'clips' if channel else 'url'}:5:7d:{lang}"
+    now = dict(zip(("source", "count", "period", "lang"), order.split(":")))
+    if now["count"] == ENDLESS and now["source"] != "watch":
+        now["count"] = "5"
+
+    def pick(title: str, **new) -> tuple[str, str]:
+        return ("✓ " if new.items() <= now.items() else "") + title, "set:" + ":".join((now | new).values())
+
+    text = summary(name, link, order := ":".join(now.values()))
+    if words:
+        return tell(own, text, *[[pick(say(title), lang=code)] for code, title in SUBTITLES.items()], [("‹ " + say("Назад"), "set:" + order)], at=at)
+    rows = [[pick(n, count=n) for n in COUNTS]]
+    if channel:
+        live = next((p["live"] for p in crew(desk) if p["name"] == name), None)
+        rows.append([pick(clips_of(link), source="clips"), pick(say("Прямий ефір"), source="watch")])
+        if live:
+            text += "\n\n🔴 " + say("Зараз в ефірі") + (f": {live['game']}" if live.get("game") else "")
+        elif now["source"] == "watch":
+            text += "\n\n" + say("Ефіру зараз не бачу. Якщо стрим щойно почався, все одно натисніть «Почати».")
+    if now["source"] == "clips":
+        periods = [pick(say(title), period=code) for code, title in PERIODS.items()]
+        rows += [periods[:2], periods[2:]]
+    elif now["source"] == "watch":
+        rows.append([pick(say("До кінця ефіру"), count=ENDLESS)])
+    tell(own, text, *rows, [("💬 " + say("Мова субтитрів"), "words:" + order)], [("▶️ " + say("Почати"), "go:" + order)], back(("‹ " + say("Стримери"), "people")), at=at)
+
+
+def begin(own: dict, desk, link: str, order: str, at: int = 0) -> None:
+    source, count, period, lang = order.split(":")
+    name = streamer_at(desk, link)
+    with gate:
+        desk.run({"streamer": name, "action": source, "url": link, "period": period, "language": lang,
+                  "auto": BEST if count == ENDLESS else int(count), "exact": count != ENDLESS})
+        asked.append((desk.watcher if source == "watch" else desk.job).state)
+    here = account(name).get("token") == own["token"]
+    tell(own, (say("Почав. Готові ролики надсилатиму сюди.") if here else say("Почав. Ролики цього стримера прийдуть у його окремий бот.")) + "\n\n" + summary(name, link, order),
+         doing(), back(), at=at)
+
+
+def status(own: dict, desk, at: int = 0) -> None:
     lines, stops = [], []
     for kind, state in (("job", desk.job.state), ("watch", desk.watcher.state)):
         if state["running"]:
             now = state["progress"] or {}
             share = f" {100 * now['completed'] / now['total']:.0f}%" if now.get("total") else ""
             lines.append(f"{state['streamer']}: {say(now.get('description') or 'Готуюся')}{share}")
+            if kind == "watch" and state["log"]:  # відсотки тут лише про поточну порцію, а що вже знайдено - в журналі
+                lines.append(say(state["log"][-1]["text"]))
             stops.append([(say("Зупинити") + f": {state['streamer']}", f"stop:{kind}:{state['id']}")])
-    tell(own, "\n".join(lines) or say("Зараз Вжик вільний."), *stops, [(say("Оновити"), "status")])
+    tell(own, "\n".join(lines) or say("Зараз Вжик вільний."), *stops, [("🔄 " + say("Оновити"), "status")], back(), at=at)
 
 
 def streamer_at(desk, link: str) -> str:
@@ -177,31 +267,34 @@ def streamer_at(desk, link: str) -> str:
     return name
 
 
-def press(own: dict, desk, command: str, text: str) -> None:
+def press(own: dict, desk, command: str, text: str, at: int = 0) -> None:
     command, _, value = command.partition(":")
     link = re.search(r"https?://\S+", text)
     if command == "status":
-        status(own, desk)
+        status(own, desk, at)
     elif command == "people":
-        people(own, desk)
+        people(own, desk, at)
     elif command == "who":
-        offer(own, desk.raw_profile(desk.known(value)).channel)
+        offer(own, desk, desk.raw_profile(desk.known(value)).channel, at=at)
+    elif command == "lang" and not value:
+        tongue(own, at)
     elif command == "stop":
         kind, _, number = value.partition(":")
         worker = desk.watcher if kind == "watch" else desk.job
         if str(worker.state["id"]) == number and worker.state["running"]:  # кнопка зі старого повідомлення нову роботу не зупинить
             worker.stop()
-            tell(own, say("Зупинено"))
+            tell(own, say("Зупинено"), back(), at=at)
         else:
-            status(own, desk)
-    elif command in ("cut", "watch", "clips") and link:
-        body = {"cut": {"action": "url", "url": link[0], "auto": value}, "watch": {"action": "watch", "url": link[0], "auto": 5},
-                "clips": {"action": "clips", "period": PERIOD, "auto": 5}}[command]
-        name = streamer_at(desk, link[0])
-        with gate:
-            desk.run({"streamer": name, **body})
-            asked.append((desk.watcher if command == "watch" else desk.job).state)
-        tell(own, say("Почав. Готові ролики надсилатиму сюди.") + f"\n{name}", [(say("Що робить Вжик"), "status")])
+            status(own, desk, at)
+    elif command == "go" and link:
+        begin(own, desk, link[0], value, at)
+    elif command in ("set", "words") and link:
+        offer(own, desk, link[0], value, at, words=command == "words")
+    else:
+        if command == "lang":
+            desk.save_look({"lang": value})
+            names.pop(own["token"], None)  # підказки команд теж перекласти
+        menu(own, at)
 
 
 def handle(own: dict, desk, update: dict) -> None:
@@ -211,16 +304,19 @@ def handle(own: dict, desk, update: dict) -> None:
     if who != own["chat"] or message["chat"]["id"] != own["chat"]:
         return  # чужим бот не відповідає
     if button:
-        api(own["token"], "answerCallbackQuery", callback_query_id=button["id"])
-        return press(own, desk, button["data"], message.get("text") or "")
+        try:
+            api(own["token"], "answerCallbackQuery", callback_query_id=button["id"])
+        except Wait:
+            raise
+        except PipelineError:
+            pass  # натиснули, поки Вжик був зайнятий або вимкнений: годинник на кнопці вже зник сам
+        return press(own, desk, button["data"], message.get("text") or "", message.get("message_id", 0))
     text = (message.get("text") or "").strip()
     link = re.search(r"https?://\S+", text)
     if link or channel_of(text):
-        offer(own, link[0] if link else text)
-    elif text.startswith(("/status", "/streamers")):
-        status(own, desk) if text.startswith("/status") else people(own, desk)
+        offer(own, desk, link[0] if link else text)
     else:
-        greet(own)
+        press(own, desk, {"/status": "status", "/streamers": "people", "/lang": "lang"}.get(text.split("@")[0], "menu"), "")
 
 
 def listen(desk) -> None:
@@ -234,7 +330,8 @@ def listen(desk) -> None:
                 time.sleep(2)
                 continue
             if token not in names:
-                api(token, "setMyCommands", commands=[{"command": "status", "description": say("Що робить Вжик")}, {"command": "streamers", "description": say("Стримери")}])
+                api(token, "setMyCommands", commands=[{"command": name, "description": say(text)} for name, text in
+                                                       (("menu", "Меню"), ("streamers", "Стримери"), ("status", "Що робить Вжик"), ("lang", "Мова"))])
                 names[token] = api(token, "getMe")["username"]
             for update in api(token, "getUpdates", offset=offset.get(token, 0), timeout=10, allowed_updates=["message", "callback_query"]):
                 offset[token] = update["update_id"] + 1
@@ -247,7 +344,7 @@ def listen(desk) -> None:
                 except Wait:
                     raise
                 except (PipelineError, desk.Conflict) as e:
-                    tell(own, say(str(e)))
+                    tell(own, say(str(e)), doing(), back())
             trouble["listen"] = ""
         except PipelineError as e:
             trouble["listen"] = str(e)
@@ -290,10 +387,9 @@ def ready(state: dict, mine: bool) -> list[Path]:
 
 
 def report(state: dict) -> str:
-    if state["stopped"]:
-        return say("Зупинено")
-    told = [x["text"] for x in state["log"] if x["level"] in ("warn", "error")]
-    return "\n".join(map(say, told[-3:])) or say("Готово")
+    sent, told = state.get("sent", 0), [say(x["text"]) for x in state["log"] if x["level"] in ("warn", "error")][-3:]
+    head = say("Зупинено") + ". " if state["stopped"] else say("Готово") + ". " if sent or not told else ""
+    return "\n".join([f"{head}{say('Роликів')}: {sent}", *told])
 
 
 def step() -> None:
@@ -306,14 +402,14 @@ def step() -> None:
                 mark = path, path.stat().st_mtime
                 try:
                     send(path, probe(path)["duration"], f"<b>{escape(title_of(path))}</b>\n{escape(state['streamer'])}")
-                    trouble["send"] = ""
+                    trouble["send"], state["sent"] = "", state.get("sent", 0) + 1
                 except Wait:
                     raise
                 except PipelineError as e:
                     trouble["send"] = str(e)
                 sent.add(mark)
             if over and mine:
-                tell(account(), f"{state['streamer']}\n{report(state)}")
+                tell(account(), f"{state['streamer']}\n{report(state)}", [("🎬 " + say("Зробити ще"), "people")], back())
         if over:
             jobs.remove(state)
             asked[:] = [s for s in asked if s is not state]

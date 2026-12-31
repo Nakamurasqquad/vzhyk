@@ -965,6 +965,41 @@ with tempfile.TemporaryDirectory() as d:
     assert keys.allowed("b/2")
     config.SETTINGS, keys.TRIAL, keys.N = kept
 
+spoken_by_bot = {m[2] for m in re.finditer(r"""say\((["'])(.+?)\1\)""", Path("phone.py").read_text("utf-8"))} | {*phone.PERIODS.values(), *phone.SUBTITLES.values(), "Як у стримера", "Стримери"}
+assert len(spoken_by_bot) > 30 and not spoken_by_bot - set(lingo.table("ru"))
+
+# ефір для телефона: рівно стільки роликів, скільки просили. Сказане «кліп» - першим, невдала збірка не рахується
+with tempfile.TemporaryDirectory() as d:
+    class Cast:
+        channel, __enter__, __exit__ = "kick.com/a", lambda self: self, lambda *_: None
+        def __init__(self, *_): self.left = [SimpleNamespace(start=300 * n, span=(0, 300), calls=(0, 300), path=Path(d, "x")) for n in range(9)]
+        def next(self, _): return self.left.pop(0) if self.left else None
+    made, portion = [], []
+    def cut(part, *_):
+        n = len(portion)
+        portion.append(n)
+        return [{"id": f"{n}{k}", "file": f"{n}{k}", "start": 0, "end": 9, "peak": 5, "score": score, "reasons": []} | ({"asked": True} if k == "c" else {}) for k, score in (("a", 50), ("b", 90), ("c", 10))], np.ones(300)
+    kept = main.broadcast.Broadcast, main.highlights.find_and_cut, main.render_all
+    main.broadcast.Broadcast, main.highlights.find_and_cut = Cast, cut
+    main.render_all = lambda *_, only: made.append(sorted(only)) or len(made) == 1  # перша збірка: один ролик не вийшов
+    watching = lambda auto, exact: main.watch("u", {"id": "a"}, Dirs("a", False, Path(d)), Profile(), False, auto, exact=exact)
+    assert watching(4, True) == 1 and made == [["0a", "0b", "0c"], ["1b", "1c"]] and len(portion) == 2
+    made.clear(), portion.clear()
+    assert watching(1, True) == 1 and made == [["0c"], ["1c"]]
+    made.clear(), portion.clear()
+    watching(1, False)
+    assert len(portion) == 9 and made[0] == ["0b", "0c"] and all(f"{n}c" in only for n, only in enumerate(made))  # у вікні все як було: до кінця ефіру
+    main.broadcast.Broadcast, main.highlights.find_and_cut, main.render_all = kept
+
+# замовлення з телефона доходить до main.py; з вікна команда така, як і була
+kept, app.known, launched = (app.job.start, app.known), str, []
+app.job.start = lambda action, streamer, args, target: launched.append(args)
+app.run({"streamer": "a", "action": "clips", "period": "24h", "auto": 3, "exact": True, "language": "ru"}), app.run({"streamer": "a", "action": "clips", "period": "24h", "auto": 3})
+app.run({"streamer": "a", "action": "clips", "period": "24h", "auto": 3, "exact": True, "language": "-"})
+assert launched[0][:2] == ["--clips=24h", "--auto=3"] and launched[0][-2:] == ["--exact", "--language=ru"]
+assert not {"--exact", "--language=ru"} & set(launched[1]) and launched[2][-1] == "--exact"  # «як у стримера»: мову лишаємо з профілю
+app.job.start, app.known = kept
+
 # бот Telegram: лише з ключем, лише для того, хто назвав код; ролики йдуть один раз, а стара кнопка нову роботу не зупиняє
 with tempfile.TemporaryDirectory() as d:
     store, said, refuse, started, licensed = {}, [], [], [], [False]
@@ -975,7 +1010,7 @@ with tempfile.TemporaryDirectory() as d:
         if name == "sendVideo":
             assert headers["Content-Type"].startswith("multipart") and b"FILM" in data
             said.append("ролик")
-        elif name == "sendMessage":
+        elif name in ("sendMessage", "editMessageText"):
             said.append(json.loads(data))
         return 200, {}, json.dumps({"ok": True, "result": {"username": "my_bot"} if name == "getMe" else {}}).encode()
     parts = ("OLD", "read", "write", "call", "Dirs", "probe", "keys", "settings", "time", "open_page")
@@ -1007,20 +1042,37 @@ with tempfile.TemporaryDirectory() as d:
         job.state = {"id": 2, "running": True, "stopped": False, "renders": True, "action": "url", "streamer": "avice", "progress": None,
                      "log": [{"text": "Нових кліпів для збірки немає", "level": "warn"}], "started": time.time() - 5}
         phone.jobs.append(job.state)
-    desk = SimpleNamespace(run=run, job=job, watcher=SimpleNamespace(state={"id": 0, "running": False}), streamers=lambda: ["avice"], Conflict=app.Conflict,
+    desk = SimpleNamespace(run=run, job=job, watcher=SimpleNamespace(state={"id": 0, "running": False}), streamers=lambda: ["avice", "b"], Conflict=app.Conflict,
+                           known=str, raw_profile=lambda name: Profile(channel=f"kick.com/{name}", language="ru"), add_streamer=lambda _: None, save_look=lambda new: started.append(new),
                            people=lambda: [{"name": "a", "channel": "twitch.tv/a", "live": None}, {"name": "b", "channel": "kick.com/b", "live": {"game": ""}}, {"name": "без каналу", "channel": "", "live": None}])
-    push = lambda who, data, text="": phone.handle(own, desk, {"callback_query": {"id": "1", "from": {"id": who}, "data": data, "message": {"chat": {"id": 7}, "text": text}}})
+    push = lambda who, data, text="": phone.handle(own, desk, {"callback_query": {"id": "1", "from": {"id": who}, "data": data, "message": {"chat": {"id": 7}, "message_id": 4, "text": text}}})
+    keys_of = lambda: {b["text"]: b["callback_data"] for row in said[-1]["reply_markup"]["inline_keyboard"] for b in row}
+    tap = lambda title: push(7, keys_of()[title], said[-1]["text"])  # натиснути кнопку останнього повідомлення
     said.clear()
-    phone.handle(own, desk, {"message": letter(5, "https://twitch.tv/videos/1")}), push(5, "cut:5", "https://twitch.tv/videos/1")
+    phone.handle(own, desk, {"message": letter(5, "https://twitch.tv/videos/1")}), push(5, "go:url:5:7d:", "https://twitch.tv/videos/1")
     assert not said and not started  # чужий
     phone.handle(own, desk, {"message": letter(7, "глянь https://twitch.tv/videos/1")})
-    assert "cut:5" in json.dumps(said[-1]) and not started
-    phone.handle(own, desk, {"message": letter(7, "kick.com/n1kki_fn")})
-    assert said[-1]["text"] == "https://kick.com/n1kki_fn" and "watch" in json.dumps(said[-1])
-    phone.handle(own, desk, {"message": letter(7, "/streamers")})
-    assert [b["callback_data"] for row in said[-1]["reply_markup"]["inline_keyboard"] for b in row] == ["who:b", "who:a"]
-    push(7, "cut:5", "https://twitch.tv/videos/1\n\nСкільки?")
-    assert started == [{"streamer": "avice", "action": "url", "url": "https://twitch.tv/videos/1", "auto": "5"}] and phone.asked == [job.state]
+    assert said[-1]["text"].startswith("https://twitch.tv/videos/1\n") and not started
+    tap(phone.say("Мова субтитрів").join(["💬 ", ""])), tap(phone.say("Російська")), tap("10"), tap("▶️ " + phone.say("Почати"))
+    assert started == [{"streamer": "avice", "action": "url", "url": "https://twitch.tv/videos/1", "period": "7d", "language": "ru", "auto": 10, "exact": True}] and phone.asked == [job.state]
+    # меню: стример, джерело, кількість. Мова - з профілю стримера, повідомлення одне й те саме
+    phone.handle(own, desk, {"message": letter(7, "/start")}), tap("🎬 " + phone.say("Зробити ролики"))
+    assert list(keys_of())[:2] == ["🔴 b", "a"] and said[-1]["message_id"] == 4
+    tap("🔴 b")
+    assert said[-1]["text"].startswith("b\nhttps://kick.com/b\n") and "✓ 5" in keys_of() and "Kick" in said[-1]["text"] and keys_of()["▶️ " + phone.say("Почати")] == "go:clips:5:7d:ru"
+    tap(phone.say("За добу")), tap("3")
+    assert keys_of()["▶️ " + phone.say("Почати")] == "go:clips:3:24h:ru"
+    tap(phone.say("Прямий ефір")), tap(phone.say("До кінця ефіру"))
+    assert keys_of()["▶️ " + phone.say("Почати")] == "go:watch:0:24h:ru" and phone.say("За добу") not in keys_of()
+    endless, texts = keys_of()["▶️ " + phone.say("Почати")], said[-1]["text"]
+    tap(phone.say("Готові кліпи") + " Kick")
+    assert keys_of()["▶️ " + phone.say("Почати")] == "go:clips:5:24h:ru"  # «до кінця ефіру» для кліпів не буває
+    push(7, endless, texts)
+    assert started[-1] == {"streamer": "b", "action": "watch", "url": "https://kick.com/b", "period": "24h", "language": "ru", "auto": phone.BEST, "exact": False}
+    assert max(len(data.encode()) for data in keys_of().values()) <= 64
+    phone.handle(own, desk, {"message": letter(7, "/lang")}), tap("English") if "English" in keys_of() else tap("✓ English")
+    assert started.pop() == {"lang": "en"} and token not in phone.names
+    phone.asked[:], phone.jobs[:], job.state["id"], job.state["streamer"] = [job.state], [job.state], 2, "avice"
     push(7, "stop:job:1")
     assert "stop" not in started
     push(7, "stop:job:2")
@@ -1036,7 +1088,8 @@ with tempfile.TemporaryDirectory() as d:
     assert said == ["ролик"] and phone.jobs and config.title_of(Path("a [v12]_01.mp4")) == "a #1"
     job.state |= {"running": False, "ended": time.time() + 1}
     phone.step(), phone.step()
-    assert len(said) == 2 and phone.say("Нових кліпів для збірки немає") in said[1]["text"] and not phone.jobs and not phone.asked
+    assert len(said) == 2 and said[1]["text"] == f"avice\n{phone.say('Готово')}. {phone.say('Роликів')}: 1\n{phone.say('Нових кліпів для збірки немає')}" and not phone.jobs and not phone.asked
+    assert phone.report({"stopped": False, "log": [{"text": "Канал зараз не в ефірі", "level": "error"}]}) == f"{phone.say('Роликів')}: 0\n{phone.say('Канал зараз не в ефірі')}"
     # зібране у вікні: з вимкненим перемикачем не йде, а ролики автопілота йдуть за його розкладом
     (folder / "ще.mp4").write_bytes(b"FILM")
     phone.settings = lambda: {"bot_all": False}

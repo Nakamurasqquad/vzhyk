@@ -377,7 +377,9 @@ def run(body: dict) -> None:
     else:
         raise PipelineError("Невідома дія")
     if body.get("auto") and action in ("url", "input", "file", "clips", "take", "watch"):
-        args += [f"--auto={int(body['auto'])}", *live]
+        args += [f"--auto={int(body['auto'])}", *live] + ["--exact"] * bool(body.get("exact"))
+        if body.get("language") in ("", *LANGUAGES):  # лише на цей раз, профіль не міняється
+            args.append(f"--language={body['language']}")
     if renders(args) and upload["running"]:
         raise Conflict("Зачекайте: ролик ще завантажується на YouTube")
     (watcher if action == "watch" else job).start(action, streamer, args, target)

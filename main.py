@@ -174,12 +174,12 @@ def analyse_one(video: Path | Vod, dirs: Dirs, profile: Profile, test: bool) -> 
     show(clips)
 
 
-def watch(url: str, page: dict, dirs: Dirs, profile: Profile, test: bool, auto: int | None, voice: bool = False) -> int:
-    """Ріже ефір, поки він іде. voice - збирати ролик, коли стример каже «кліп». Повертає кількість помилок."""
+def watch(url: str, page: dict, dirs: Dirs, profile: Profile, test: bool, auto: int | None, voice: bool = False, exact: bool = False) -> int:
+    """Ріже ефір, поки він іде. voice - збирати ролик, коли стример каже «кліп». exact - після auto роликів закінчити. Повертає кількість помилок."""
     if test:
         save_json(dirs.manifest, {})
     name = f"{say('Ефір')} {page.get('uploader_id') or page['id']} {datetime.now():%d.%m.%Y %H-%M}"
-    failed, began, busy, whole = 0, None, 0.0, np.zeros(0)
+    failed, made, began, busy, whole = 0, 0, None, 0.0, np.zeros(0)
     entry = {"source": str(dirs.input / name), "clips": []}
 
     def important(message: str) -> None:
@@ -223,10 +223,17 @@ def watch(url: str, page: dict, dirs: Dirs, profile: Profile, test: bool, auto: 
                 if clips else f"{datetime.fromtimestamp(part.start):%H:%M}: спокійно")
             if test:
                 return failed
-            rest = sorted((c for c in entry["clips"] if not c.get("asked")), key=lambda c: -c["score"])
-            best = {clip_id(c) for c in rest[:auto or 0]}
-            if new := {clip_id(c) for c in clips if c.get("asked") or clip_id(c) in best}:
-                failed += render_all(dirs, profile, False, only=new)
+            if exact:
+                new = sorted(clips, key=lambda c: (bool(c.get("asked")), c["score"]), reverse=True)[:auto - made]
+            else:
+                rest = sorted((c for c in entry["clips"] if not c.get("asked")), key=lambda c: -c["score"])[:auto or 0]
+                new = [c for c in clips if c.get("asked") or c in rest]
+            if new:
+                bad = render_all(dirs, profile, False, only={clip_id(c) for c in new})
+                failed, made = failed + bad, made + len(new) - bad
+            if exact and made >= auto:
+                log(f"[green]Зібрано роликів: {made}. Далі ефір не дивлюся.[/]")
+                return failed
     log(f"[green]Ефір закінчився, чернеток: {len(entry['clips'])}[/]")
     return failed
 
@@ -623,9 +630,10 @@ def main() -> int:
     parser.add_argument("--test-mode", action="store_true", help="перші 5 хвилин, до 2 роликів, без архівування")
     parser.add_argument("--force", action="store_true", help="нарізати заново вже оброблені відео")
     # службові прапорці для студії
-    for flag in ("--events", "--kept", "--archive", "--save"):
+    for flag in ("--events", "--kept", "--archive", "--save", "--exact"):
         parser.add_argument(flag, action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--words", choices=["", *LANGUAGES], help=argparse.SUPPRESS)
+    for option in ("--words", "--language"):
+        parser.add_argument(option, choices=["", *LANGUAGES], help=argparse.SUPPRESS)
     for option in ("--only", "--detect", "--live", "--find", "--take", "--file", "--farm"):
         parser.add_argument(option, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -640,6 +648,10 @@ def main() -> int:
                 raise PipelineError(f"{tool} не знайдено в PATH")
         streamer, test = check_name(args.streamer), args.test_mode
         profile, created = load_profile(streamer)
+        if args.language is not None:
+            profile.language = args.language or None
+        if args.exact:  # зайвих кліпів не беремо: узятий кліп удруге вже не пропонується
+            profile.clips.max_count = args.auto if args.clips else max(args.auto, profile.clips.max_count)
         dirs = Dirs(streamer, test)
         if created:
             log(f"[yellow]Створено profiles/{streamer}.yaml з шаблону: впишіть рамку камери, колір і CTA.[/]")
@@ -683,7 +695,7 @@ def main() -> int:
                 except LiveNow as e:
                     page = e.page
             if page:
-                failed = watch(args.url, page, dirs, profile, test, args.auto, args.voice)
+                failed = watch(args.url, page, dirs, profile, test, args.auto, args.voice, args.exact)
                 if not test:
                     return 1 if failed else 0
         else:

@@ -534,7 +534,7 @@ function drawBot() { // на телефоні: ролики приходять �
   const act = (label, name, body, className = "") => h("button", { type: "button", className, onclick: attempt(async () => { await api(name, body()); SKIN = await api("look", {}); drawLook(); }) }, label);
   const link = (href, text) => h("a", { href, target: "_blank", rel: "noopener" }, text), error = trouble ? h("small", { className: "error", role: "alert" }, trouble) : null;
   const token = h("input", { type: "password", className: "grow", autocomplete: "off", placeholder: "Токен бота", "aria-label": "Токен бота" });
-  const about = small("Готові ролики приходять у вашого бота, і звідти ж можна попросити нові: надішліть йому посилання на стрім.");
+  const about = small("Готові ролики приходять у вашого бота, і звідти ж можна попросити нові: у меню вибираєте стримера, скільки роликів і звідки їх узяти.");
   box.replaceChildren(...[h("h3", {}, "Telegram"), ...!SKIN.licence.who ? [about, small("Працює з ключем Вжика.")]
     : pair ? [link(pair.link, "Відкрити бота й натиснути Start"), small("Або знайдіть у Telegram ", h("b", {}, "@" + pair.name), " і надішліть йому код ", h("b", {}, pair.code), ". Код діє 10 хвилин."), act("Скасувати", "bot_connect", () => ({ cancel: true }))]
     : on ? [small("Підключено: ", h("b", {}, name ? "@" + name : "ваш бот")), h("label", { className: "check toggle" }, h("span", { className: "grow" }, "Надсилати всі готові ролики"), h("input", { type: "checkbox", className: "switch", checked: all, onchange: e => attempt(() => setLook({ bot_all: e.target.checked }))() })),
