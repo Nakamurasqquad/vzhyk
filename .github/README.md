@@ -1,7 +1,7 @@
 <p align="center"><img src="../assets/brand/avatar.png" width="160" alt="Vzhyk"></p>
 <h1 align="center">Вжик · Vzhyk</h1>
 <p align="center">Стрим на шесть часов → готовые вертикальные ролики с субтитрами<br>
-<a href="../../../releases/latest"><b>Скачать для Windows</b></a> · <a href="https://t.me/vzhyksellbot?start=github"><b>Купить ключ</b></a> · <a href="#english">English</a> · <a href="#українською">Українською</a></p>
+<a href="../../../releases/latest"><b>Скачать Вжик 1.2 для Windows</b></a> · <a href="https://t.me/vzhyksellbot?start=github"><b>Купить ключ</b></a> · <a href="#english">English</a> · <a href="#українською">Українською</a></p>
 
 ## Что делает
 
@@ -12,6 +12,16 @@
 Ещё он режет прямой эфир, пока тот идёт: скажите «клип», и последние 30 секунд станут роликом. Интерфейс и субтитры на русском, украинском и английском.
 Подключите своего бота Telegram, и Вжиком можно управлять с телефона: выбираете в меню стримера, сколько роликов и откуда их взять (готовые клипы или прямой эфир), и готовые ролики приходят туда же (нужен ключ).
 Видео обрабатывается на вашем компьютере.
+
+## Что нового в 1.2
+
+- Меню в вашем боте Telegram: стример → сколько роликов → откуда → «Начать». Присылать ссылку больше не обязательно.
+- От 1 до 15 роликов за раз.
+- Готовые клипы Twitch и Kick за сутки, неделю, месяц или всё время.
+- Прямой эфир: Вжик сам останавливается, когда собрал нужное число роликов, или работает до конца эфира.
+- Язык субтитров выбирается в каждом заказе, `/lang` меняет язык бота и окна.
+
+Обновление ставится поверх старой версии: ролики, настройки и ключ останутся. Все изменения: [выпуск 1.2.0](../../../releases/tag/v1.2.0).
 
 ## Цена
 
@@ -41,6 +51,8 @@ above the game and saves videos for TikTok, Shorts and Reels. It can also cut a 
 Connect your own Telegram bot to control it from your phone: pick a streamer, how many videos and where to take them from (ready clips or the live stream), and get them back in the chat (needs a key).
 Everything runs on your PC. Windows 10 or 11 (64-bit); an NVIDIA card makes it much faster.
 
+New in 1.2: a button menu in your Telegram bot, 1 to 15 videos per order, ready clips for a day, week, month or all time, and a subtitle language for each order. [Download](../../../releases/latest)
+
 The first 3 videos are free. After that you need a key: one payment, no subscription. [Get a key](https://t.me/vzhyksellbot?start=github), then paste it under the gear → "Licence".
 
 The installer is not code-signed yet, so Windows may warn you and some antivirus engines flag it with generic labels. We believe these are false positives.
@@ -50,5 +62,7 @@ Do not turn your antivirus off: read the code or build the installer yourself. T
 
 Вжик робить зі стріму Twitch, Kick чи YouTube вертикальні ролики із субтитрами: сам знаходить моменти, ставить камеру над грою й зберігає для TikTok, Shorts і Reels.
 Скажіть в ефірі «кліп», і останні 30 секунд стануть роликом. Підключіть свого бота Telegram - і керуйте з телефона (потрібен ключ). Усе працює на вашому ПК.
+
+Нове в 1.2: меню з кнопками в боті Telegram, від 1 до 15 роликів за раз, кліпи за добу, тиждень, місяць чи весь час, своя мова субтитрів у кожному замовленні. [Завантажити](../../../releases/latest)
 
 3 ролики безплатно, далі ключ: одна оплата, без підписки. [Купити ключ](https://t.me/vzhyksellbot?start=github), потім шестерня → «Ліцензія». Докладна інструкція: [README.md](../README.md).
